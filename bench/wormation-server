@@ -1,0 +1,5 @@
+#!/bin/sh
+# The stock wormation-server command line from its container image.
+root=$(cd "$(dirname "$0")/.." && pwd)
+exec docker run --rm --network none -u "$(id -u):$(id -g)" -v "$root:$root" -w "$PWD" \
+  --entrypoint wormation-server "ghcr.io/wormation/wormation-server:${WORMATION_VERSION:-v0.68.0}" "$@"

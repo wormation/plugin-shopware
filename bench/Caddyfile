@@ -1,0 +1,34 @@
+{
+	auto_https off
+	admin off
+}
+(certificate) {
+	tls /bench/server.crt /bench/server.key
+}
+https://shop.bench.test {
+	import certificate
+	reverse_proxy ddev-plugin-shopware-bench-web:80
+}
+# The same shop in a subdirectory.
+https://sub.bench.test {
+	import certificate
+	handle_path /shop/* {
+		reverse_proxy ddev-plugin-shopware-bench-web:80
+	}
+	respond "Outside the shop" 418
+}
+# Answers for the check of error messages.
+https://limit.bench.test {
+	import certificate
+	header Retry-After 60
+	respond `{"errors":[{"title":"Too Many Requests"}]}` 429
+}
+https://down.bench.test {
+	import certificate
+	respond "Down for maintenance" 503
+}
+https://page.bench.test {
+	import certificate
+	header Content-Type text/html
+	respond "<html>Shop</html>" 200
+}

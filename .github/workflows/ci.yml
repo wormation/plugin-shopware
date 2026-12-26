@@ -1,0 +1,26 @@
+name: Check Wormation plugin
+on:
+  workflow_call:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python3 -B tools/generate.py --check
+      - run: cargo fmt --check
+      - run: cargo clippy --locked --all-targets -- -D warnings
+      - run: cargo test --locked
+      - run: |
+          rustup target add wasm32-unknown-unknown
+          cargo build --locked --release --target wasm32-unknown-unknown
+      # Released Wormation versions reject token_path in manifest.toml. Move the
+      # pin and run this on every change once they support it (plan 453).
+      - if: github.ref_type == 'tag'
+        uses: wormation/plugin-release-action@d1ae6059f10ea08b91a55dbc2f27c4ee709c9b37 # v1.17.0

@@ -1,0 +1,232 @@
+{
+ "flows": [
+  {
+   "credentials": [
+    {
+     "name": "Shopware",
+     "type": "plugin:c33fa7eea794082177c41cb3994ac88c9cf292ae42e40af79b385bb4d940e87e"
+    }
+   ],
+   "definition": {
+    "edges": [
+     {
+      "from": "start",
+      "to": "step1"
+     }
+    ],
+    "nodes": [
+     {
+      "behaviorVersion": 1,
+      "config": null,
+      "id": "start",
+      "position": {
+       "x": 100.0,
+       "y": 200.0
+      },
+      "type": "trigger.start"
+     },
+     {
+      "config": {
+       "associations": "orderCustomer, lineItems",
+       "credential": "wormation:credential:0",
+       "limit": "25",
+       "operation": "getMany",
+       "orderStatus": "open",
+       "resource": "order",
+       "sort": "-orderDateTime"
+      },
+      "id": "step1",
+      "name": "List open orders, newest first",
+      "position": {
+       "x": 370.0,
+       "y": 200.0
+      },
+      "type": "tenantpkg.shopware.shopware.order@1.0.0-rc.1:6302532b431c5cdc0678ac1d9f2e6b3099d100669d00f5584b749fda502a6274"
+     }
+    ]
+   },
+   "key": "11fa5352-4cf7-4edd-9ead-d753e3a91a02",
+   "name": "Shopware · New orders",
+   "settings": {
+    "timezone": "tenant"
+   }
+  },
+  {
+   "credentials": [
+    {
+     "name": "Shopware",
+     "type": "plugin:c33fa7eea794082177c41cb3994ac88c9cf292ae42e40af79b385bb4d940e87e"
+    }
+   ],
+   "definition": {
+    "edges": [
+     {
+      "from": "start",
+      "to": "step1"
+     }
+    ],
+    "nodes": [
+     {
+      "behaviorVersion": 1,
+      "config": null,
+      "id": "start",
+      "position": {
+       "x": 100.0,
+       "y": 200.0
+      },
+      "type": "trigger.start"
+     },
+     {
+      "config": {
+       "credential": "wormation:credential:0",
+       "fields": "productNumber,name,stock",
+       "filterActive": "true",
+       "operation": "getMany",
+       "resource": "product",
+       "returnAll": true,
+       "sort": "stock",
+       "stockBelow": "10"
+      },
+      "id": "step1",
+      "name": "List products low on stock",
+      "position": {
+       "x": 370.0,
+       "y": 200.0
+      },
+      "type": "tenantpkg.shopware.shopware.product@1.0.0-rc.1:6302532b431c5cdc0678ac1d9f2e6b3099d100669d00f5584b749fda502a6274"
+     }
+    ]
+   },
+   "key": "7235b5ce-e3f1-437e-bcbf-36fd7712b038",
+   "name": "Shopware · Products low on stock",
+   "settings": {
+    "timezone": "tenant"
+   }
+  },
+  {
+   "credentials": [
+    {
+     "name": "Shopware",
+     "type": "plugin:c33fa7eea794082177c41cb3994ac88c9cf292ae42e40af79b385bb4d940e87e"
+    }
+   ],
+   "definition": {
+    "edges": [
+     {
+      "from": "start",
+      "to": "step1"
+     }
+    ],
+    "nodes": [
+     {
+      "behaviorVersion": 1,
+      "config": null,
+      "id": "start",
+      "position": {
+       "x": 100.0,
+       "y": 200.0
+      },
+      "type": "trigger.start"
+     },
+     {
+      "config": {
+       "credential": "wormation:credential:0",
+       "operation": "update",
+       "recordId": "{{ $json.id }}",
+       "resource": "product",
+       "stock": "{{ $json.stock }}"
+      },
+      "disabled": true,
+      "id": "step1",
+      "name": "Write the stock",
+      "position": {
+       "x": 370.0,
+       "y": 200.0
+      },
+      "type": "tenantpkg.shopware.shopware.product@1.0.0-rc.1:6302532b431c5cdc0678ac1d9f2e6b3099d100669d00f5584b749fda502a6274"
+     }
+    ]
+   },
+   "key": "961d8c10-677a-4caa-8bea-9ea0358c1a9c",
+   "name": "Shopware · Update stock",
+   "settings": {
+    "timezone": "tenant"
+   }
+  },
+  {
+   "credentials": [
+    {
+     "name": "Shopware",
+     "type": "plugin:c33fa7eea794082177c41cb3994ac88c9cf292ae42e40af79b385bb4d940e87e"
+    }
+   ],
+   "definition": {
+    "edges": [
+     {
+      "from": "start",
+      "to": "step1"
+     },
+     {
+      "from": "step1",
+      "to": "step2"
+     }
+    ],
+    "nodes": [
+     {
+      "behaviorVersion": 1,
+      "config": null,
+      "id": "start",
+      "position": {
+       "x": 100.0,
+       "y": 200.0
+      },
+      "type": "trigger.start"
+     },
+     {
+      "config": {
+       "associations": "deliveries",
+       "credential": "wormation:credential:0",
+       "deliveryStatus": "open",
+       "limit": "10",
+       "operation": "getMany",
+       "paymentStatus": "paid",
+       "resource": "order"
+      },
+      "id": "step1",
+      "name": "Find paid orders",
+      "position": {
+       "x": 370.0,
+       "y": 200.0
+      },
+      "type": "tenantpkg.shopware.shopware.order@1.0.0-rc.1:6302532b431c5cdc0678ac1d9f2e6b3099d100669d00f5584b749fda502a6274"
+     },
+     {
+      "config": {
+       "credential": "wormation:credential:0",
+       "operation": "changeDeliveryStatus",
+       "recordId": "{{ $json.deliveries[0].id }}",
+       "resource": "order-delivery",
+       "sendMail": "false",
+       "transition": "ship"
+      },
+      "disabled": true,
+      "id": "step2",
+      "name": "Mark as shipped",
+      "position": {
+       "x": 640.0,
+       "y": 200.0
+      },
+      "type": "tenantpkg.shopware.shopware.delivery@1.0.0-rc.1:6302532b431c5cdc0678ac1d9f2e6b3099d100669d00f5584b749fda502a6274"
+     }
+    ]
+   },
+   "key": "421ef2e7-0181-4956-ad74-a5259dcbc485",
+   "name": "Shopware · Ship paid orders",
+   "settings": {
+    "timezone": "tenant"
+   }
+  }
+ ],
+ "format": 3,
+ "variables": {}
+}

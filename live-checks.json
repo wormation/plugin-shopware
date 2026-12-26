@@ -1,0 +1,3384 @@
+{
+ "shopware": "6.7.17.1",
+ "wormation": "v0.68.0",
+ "counts": {
+  "refused by Shopware": 59,
+  "passed": 1046
+ },
+ "checks": {
+  "access.acl-role.aggregate": {
+   "result": "passed"
+  },
+  "access.acl-role.create": {
+   "result": "passed"
+  },
+  "access.acl-role.delete": {
+   "result": "passed"
+  },
+  "access.acl-role.get": {
+   "result": "passed"
+  },
+  "access.acl-role.getMany": {
+   "result": "passed"
+  },
+  "access.acl-role.search": {
+   "result": "passed"
+  },
+  "access.acl-role.update": {
+   "result": "passed"
+  },
+  "access.integration.aggregate": {
+   "result": "passed"
+  },
+  "access.integration.create": {
+   "result": "passed"
+  },
+  "access.integration.delete": {
+   "result": "passed"
+  },
+  "access.integration.get": {
+   "result": "passed"
+  },
+  "access.integration.getMany": {
+   "result": "passed"
+  },
+  "access.integration.integrationMcp": {
+   "result": "passed"
+  },
+  "access.integration.search": {
+   "result": "passed"
+  },
+  "access.integration.update": {
+   "result": "passed"
+  },
+  "access.user-access-key.aggregate": {
+   "result": "passed"
+  },
+  "access.user-access-key.create": {
+   "result": "passed"
+  },
+  "access.user-access-key.delete": {
+   "result": "passed"
+  },
+  "access.user-access-key.get": {
+   "result": "passed"
+  },
+  "access.user-access-key.getMany": {
+   "result": "passed"
+  },
+  "access.user-access-key.search": {
+   "result": "passed"
+  },
+  "access.user-access-key.update": {
+   "result": "passed"
+  },
+  "access.user-config.aggregate": {
+   "result": "passed"
+  },
+  "access.user-config.create": {
+   "result": "passed"
+  },
+  "access.user-config.delete": {
+   "result": "passed"
+  },
+  "access.user-config.get": {
+   "result": "passed"
+  },
+  "access.user-config.getMany": {
+   "result": "passed"
+  },
+  "access.user-config.search": {
+   "result": "passed"
+  },
+  "access.user-config.update": {
+   "result": "passed"
+  },
+  "access.user-recovery.aggregate": {
+   "result": "refused by Shopware",
+   "answer": "API access for entity"
+  },
+  "access.user-recovery.create": {
+   "result": "refused by Shopware",
+   "answer": "API access for entity"
+  },
+  "access.user-recovery.delete": {
+   "result": "refused by Shopware",
+   "answer": "API access for entity"
+  },
+  "access.user-recovery.get": {
+   "result": "refused by Shopware",
+   "answer": "API access for entity"
+  },
+  "access.user-recovery.getMany": {
+   "result": "refused by Shopware",
+   "answer": "API access for entity"
+  },
+  "access.user-recovery.search": {
+   "result": "refused by Shopware",
+   "answer": "API access for entity"
+  },
+  "access.user-recovery.update": {
+   "result": "refused by Shopware",
+   "answer": "API access for entity"
+  },
+  "access.user.aggregate": {
+   "result": "passed"
+  },
+  "access.user.create": {
+   "result": "passed"
+  },
+  "access.user.delete": {
+   "result": "passed"
+  },
+  "access.user.get": {
+   "result": "passed"
+  },
+  "access.user.getMany": {
+   "result": "passed"
+  },
+  "access.user.inviteUser": {
+   "result": "passed"
+  },
+  "access.user.logoutUser": {
+   "result": "refused by Shopware",
+   "answer": "user login is required"
+  },
+  "access.user.search": {
+   "result": "passed"
+  },
+  "access.user.update": {
+   "result": "passed"
+  },
+  "access.user.userMcp": {
+   "result": "passed"
+  },
+  "app.app-action-button.aggregate": {
+   "result": "passed"
+  },
+  "app.app-action-button.create": {
+   "result": "passed"
+  },
+  "app.app-action-button.delete": {
+   "result": "passed"
+  },
+  "app.app-action-button.get": {
+   "result": "passed"
+  },
+  "app.app-action-button.getMany": {
+   "result": "passed"
+  },
+  "app.app-action-button.search": {
+   "result": "passed"
+  },
+  "app.app-action-button.update": {
+   "result": "passed"
+  },
+  "app.app-administration-snippet.aggregate": {
+   "result": "passed"
+  },
+  "app.app-administration-snippet.create": {
+   "result": "passed"
+  },
+  "app.app-administration-snippet.delete": {
+   "result": "passed"
+  },
+  "app.app-administration-snippet.get": {
+   "result": "passed"
+  },
+  "app.app-administration-snippet.getMany": {
+   "result": "passed"
+  },
+  "app.app-administration-snippet.search": {
+   "result": "passed"
+  },
+  "app.app-administration-snippet.update": {
+   "result": "passed"
+  },
+  "app.app-cms-block.aggregate": {
+   "result": "passed"
+  },
+  "app.app-cms-block.create": {
+   "result": "passed"
+  },
+  "app.app-cms-block.delete": {
+   "result": "passed"
+  },
+  "app.app-cms-block.get": {
+   "result": "passed"
+  },
+  "app.app-cms-block.getMany": {
+   "result": "passed"
+  },
+  "app.app-cms-block.search": {
+   "result": "passed"
+  },
+  "app.app-cms-block.update": {
+   "result": "passed"
+  },
+  "app.app-flow-action.aggregate": {
+   "result": "passed"
+  },
+  "app.app-flow-action.create": {
+   "result": "passed"
+  },
+  "app.app-flow-action.delete": {
+   "result": "passed"
+  },
+  "app.app-flow-action.get": {
+   "result": "passed"
+  },
+  "app.app-flow-action.getMany": {
+   "result": "passed"
+  },
+  "app.app-flow-action.search": {
+   "result": "passed"
+  },
+  "app.app-flow-action.update": {
+   "result": "passed"
+  },
+  "app.app-flow-event.aggregate": {
+   "result": "passed"
+  },
+  "app.app-flow-event.create": {
+   "result": "passed"
+  },
+  "app.app-flow-event.delete": {
+   "result": "passed"
+  },
+  "app.app-flow-event.get": {
+   "result": "passed"
+  },
+  "app.app-flow-event.getMany": {
+   "result": "passed"
+  },
+  "app.app-flow-event.search": {
+   "result": "passed"
+  },
+  "app.app-flow-event.update": {
+   "result": "passed"
+  },
+  "app.app-payment-method.aggregate": {
+   "result": "passed"
+  },
+  "app.app-payment-method.create": {
+   "result": "passed"
+  },
+  "app.app-payment-method.delete": {
+   "result": "passed"
+  },
+  "app.app-payment-method.get": {
+   "result": "passed"
+  },
+  "app.app-payment-method.getMany": {
+   "result": "passed"
+  },
+  "app.app-payment-method.search": {
+   "result": "passed"
+  },
+  "app.app-payment-method.update": {
+   "result": "passed"
+  },
+  "app.app-script-condition.aggregate": {
+   "result": "passed"
+  },
+  "app.app-script-condition.create": {
+   "result": "passed"
+  },
+  "app.app-script-condition.delete": {
+   "result": "passed"
+  },
+  "app.app-script-condition.get": {
+   "result": "passed"
+  },
+  "app.app-script-condition.getMany": {
+   "result": "passed"
+  },
+  "app.app-script-condition.search": {
+   "result": "passed"
+  },
+  "app.app-script-condition.update": {
+   "result": "passed"
+  },
+  "app.app.acceptedPrivileges": {
+   "result": "passed"
+  },
+  "app.app.aggregate": {
+   "result": "passed"
+  },
+  "app.app.create": {
+   "result": "passed"
+  },
+  "app.app.delete": {
+   "result": "passed"
+  },
+  "app.app.get": {
+   "result": "passed"
+  },
+  "app.app.getMany": {
+   "result": "passed"
+  },
+  "app.app.managePrivileges": {
+   "result": "refused by Shopware",
+   "answer": "No user available"
+  },
+  "app.app.requestedPrivileges": {
+   "result": "refused by Shopware",
+   "answer": "No user available"
+  },
+  "app.app.rotateSecret": {
+   "result": "refused by Shopware",
+   "answer": "Could not find app with integrationId"
+  },
+  "app.app.search": {
+   "result": "passed"
+  },
+  "app.app.update": {
+   "result": "passed"
+  },
+  "app.app.verifyShop": {
+   "result": "refused by Shopware",
+   "answer": "Shopware HTTP 400"
+  },
+  "category.category.aggregate": {
+   "result": "passed"
+  },
+  "category.category.create": {
+   "result": "passed"
+  },
+  "category.category.delete": {
+   "result": "passed"
+  },
+  "category.category.get": {
+   "result": "passed"
+  },
+  "category.category.getMany": {
+   "result": "passed"
+  },
+  "category.category.search": {
+   "result": "passed"
+  },
+  "category.category.update": {
+   "result": "passed"
+  },
+  "category.landing-page.aggregate": {
+   "result": "passed"
+  },
+  "category.landing-page.create": {
+   "result": "passed"
+  },
+  "category.landing-page.delete": {
+   "result": "passed"
+  },
+  "category.landing-page.get": {
+   "result": "passed"
+  },
+  "category.landing-page.getMany": {
+   "result": "passed"
+  },
+  "category.landing-page.search": {
+   "result": "passed"
+  },
+  "category.landing-page.update": {
+   "result": "passed"
+  },
+  "category.main-category.aggregate": {
+   "result": "passed"
+  },
+  "category.main-category.create": {
+   "result": "passed"
+  },
+  "category.main-category.delete": {
+   "result": "passed"
+  },
+  "category.main-category.get": {
+   "result": "passed"
+  },
+  "category.main-category.getMany": {
+   "result": "passed"
+  },
+  "category.main-category.search": {
+   "result": "passed"
+  },
+  "category.main-category.update": {
+   "result": "passed"
+  },
+  "cms.cms-block.aggregate": {
+   "result": "passed"
+  },
+  "cms.cms-block.create": {
+   "result": "passed"
+  },
+  "cms.cms-block.delete": {
+   "result": "passed"
+  },
+  "cms.cms-block.get": {
+   "result": "passed"
+  },
+  "cms.cms-block.getMany": {
+   "result": "passed"
+  },
+  "cms.cms-block.search": {
+   "result": "passed"
+  },
+  "cms.cms-block.update": {
+   "result": "passed"
+  },
+  "cms.cms-page.aggregate": {
+   "result": "passed"
+  },
+  "cms.cms-page.create": {
+   "result": "passed"
+  },
+  "cms.cms-page.delete": {
+   "result": "passed"
+  },
+  "cms.cms-page.get": {
+   "result": "passed"
+  },
+  "cms.cms-page.getMany": {
+   "result": "passed"
+  },
+  "cms.cms-page.search": {
+   "result": "passed"
+  },
+  "cms.cms-page.update": {
+   "result": "passed"
+  },
+  "cms.cms-section.aggregate": {
+   "result": "passed"
+  },
+  "cms.cms-section.create": {
+   "result": "passed"
+  },
+  "cms.cms-section.delete": {
+   "result": "passed"
+  },
+  "cms.cms-section.get": {
+   "result": "passed"
+  },
+  "cms.cms-section.getMany": {
+   "result": "passed"
+  },
+  "cms.cms-section.search": {
+   "result": "passed"
+  },
+  "cms.cms-section.update": {
+   "result": "passed"
+  },
+  "cms.cms-slot.aggregate": {
+   "result": "passed"
+  },
+  "cms.cms-slot.create": {
+   "result": "passed"
+  },
+  "cms.cms-slot.delete": {
+   "result": "passed"
+  },
+  "cms.cms-slot.get": {
+   "result": "passed"
+  },
+  "cms.cms-slot.getMany": {
+   "result": "passed"
+  },
+  "cms.cms-slot.search": {
+   "result": "passed"
+  },
+  "cms.cms-slot.update": {
+   "result": "passed"
+  },
+  "customer.customer-address.aggregate": {
+   "result": "passed"
+  },
+  "customer.customer-address.create": {
+   "result": "passed"
+  },
+  "customer.customer-address.delete": {
+   "result": "passed"
+  },
+  "customer.customer-address.get": {
+   "result": "passed"
+  },
+  "customer.customer-address.getMany": {
+   "result": "passed"
+  },
+  "customer.customer-address.search": {
+   "result": "passed"
+  },
+  "customer.customer-address.update": {
+   "result": "passed"
+  },
+  "customer.customer-group.aggregate": {
+   "result": "passed"
+  },
+  "customer.customer-group.create": {
+   "result": "passed"
+  },
+  "customer.customer-group.delete": {
+   "result": "passed"
+  },
+  "customer.customer-group.get": {
+   "result": "passed"
+  },
+  "customer.customer-group.getMany": {
+   "result": "passed"
+  },
+  "customer.customer-group.search": {
+   "result": "passed"
+  },
+  "customer.customer-group.update": {
+   "result": "passed"
+  },
+  "customer.customer-recovery.aggregate": {
+   "result": "passed"
+  },
+  "customer.customer-recovery.create": {
+   "result": "passed"
+  },
+  "customer.customer-recovery.delete": {
+   "result": "passed"
+  },
+  "customer.customer-recovery.get": {
+   "result": "passed"
+  },
+  "customer.customer-recovery.getMany": {
+   "result": "passed"
+  },
+  "customer.customer-recovery.search": {
+   "result": "passed"
+  },
+  "customer.customer-recovery.update": {
+   "result": "passed"
+  },
+  "customer.customer-wishlist-product.aggregate": {
+   "result": "passed"
+  },
+  "customer.customer-wishlist-product.create": {
+   "result": "passed"
+  },
+  "customer.customer-wishlist-product.delete": {
+   "result": "passed"
+  },
+  "customer.customer-wishlist-product.get": {
+   "result": "passed"
+  },
+  "customer.customer-wishlist-product.getMany": {
+   "result": "passed"
+  },
+  "customer.customer-wishlist-product.search": {
+   "result": "passed"
+  },
+  "customer.customer-wishlist-product.update": {
+   "result": "passed"
+  },
+  "customer.customer-wishlist.aggregate": {
+   "result": "passed"
+  },
+  "customer.customer-wishlist.create": {
+   "result": "passed"
+  },
+  "customer.customer-wishlist.delete": {
+   "result": "passed"
+  },
+  "customer.customer-wishlist.get": {
+   "result": "passed"
+  },
+  "customer.customer-wishlist.getMany": {
+   "result": "passed"
+  },
+  "customer.customer-wishlist.search": {
+   "result": "passed"
+  },
+  "customer.customer-wishlist.update": {
+   "result": "passed"
+  },
+  "customer.customer.aggregate": {
+   "result": "passed"
+  },
+  "customer.customer.companyNameFields": {
+   "result": "refused by Shopware",
+   "answer": "No route found"
+  },
+  "customer.customer.convertGuest": {
+   "result": "passed"
+  },
+  "customer.customer.create": {
+   "result": "passed"
+  },
+  "customer.customer.delete": {
+   "result": "passed"
+  },
+  "customer.customer.get": {
+   "result": "passed"
+  },
+  "customer.customer.getMany": {
+   "result": "passed"
+  },
+  "customer.customer.impersonationToken": {
+   "result": "refused by Shopware",
+   "answer": "user login is required"
+  },
+  "customer.customer.search": {
+   "result": "passed"
+  },
+  "customer.customer.update": {
+   "result": "passed"
+  },
+  "customer.newsletter-recipient.aggregate": {
+   "result": "passed"
+  },
+  "customer.newsletter-recipient.create": {
+   "result": "passed"
+  },
+  "customer.newsletter-recipient.delete": {
+   "result": "passed"
+  },
+  "customer.newsletter-recipient.get": {
+   "result": "passed"
+  },
+  "customer.newsletter-recipient.getMany": {
+   "result": "passed"
+  },
+  "customer.newsletter-recipient.search": {
+   "result": "passed"
+  },
+  "customer.newsletter-recipient.update": {
+   "result": "passed"
+  },
+  "customer.salutation.aggregate": {
+   "result": "passed"
+  },
+  "customer.salutation.create": {
+   "result": "passed"
+  },
+  "customer.salutation.delete": {
+   "result": "passed"
+  },
+  "customer.salutation.get": {
+   "result": "passed"
+  },
+  "customer.salutation.getMany": {
+   "result": "passed"
+  },
+  "customer.salutation.search": {
+   "result": "passed"
+  },
+  "customer.salutation.update": {
+   "result": "passed"
+  },
+  "delivery.delivery-time.aggregate": {
+   "result": "passed"
+  },
+  "delivery.delivery-time.create": {
+   "result": "passed"
+  },
+  "delivery.delivery-time.delete": {
+   "result": "passed"
+  },
+  "delivery.delivery-time.get": {
+   "result": "passed"
+  },
+  "delivery.delivery-time.getMany": {
+   "result": "passed"
+  },
+  "delivery.delivery-time.search": {
+   "result": "passed"
+  },
+  "delivery.delivery-time.update": {
+   "result": "passed"
+  },
+  "delivery.order-delivery-position.aggregate": {
+   "result": "passed"
+  },
+  "delivery.order-delivery-position.create": {
+   "result": "passed"
+  },
+  "delivery.order-delivery-position.delete": {
+   "result": "passed"
+  },
+  "delivery.order-delivery-position.get": {
+   "result": "passed"
+  },
+  "delivery.order-delivery-position.getMany": {
+   "result": "passed"
+  },
+  "delivery.order-delivery-position.search": {
+   "result": "passed"
+  },
+  "delivery.order-delivery-position.update": {
+   "result": "passed"
+  },
+  "delivery.order-delivery.aggregate": {
+   "result": "passed"
+  },
+  "delivery.order-delivery.changeDeliveryStatus": {
+   "result": "passed"
+  },
+  "delivery.order-delivery.create": {
+   "result": "passed"
+  },
+  "delivery.order-delivery.delete": {
+   "result": "passed"
+  },
+  "delivery.order-delivery.get": {
+   "result": "passed"
+  },
+  "delivery.order-delivery.getMany": {
+   "result": "passed"
+  },
+  "delivery.order-delivery.search": {
+   "result": "passed"
+  },
+  "delivery.order-delivery.update": {
+   "result": "passed"
+  },
+  "delivery.shipping-method-price.aggregate": {
+   "result": "passed"
+  },
+  "delivery.shipping-method-price.create": {
+   "result": "passed"
+  },
+  "delivery.shipping-method-price.delete": {
+   "result": "passed"
+  },
+  "delivery.shipping-method-price.get": {
+   "result": "passed"
+  },
+  "delivery.shipping-method-price.getMany": {
+   "result": "passed"
+  },
+  "delivery.shipping-method-price.search": {
+   "result": "passed"
+  },
+  "delivery.shipping-method-price.update": {
+   "result": "passed"
+  },
+  "delivery.shipping-method.aggregate": {
+   "result": "passed"
+  },
+  "delivery.shipping-method.create": {
+   "result": "passed"
+  },
+  "delivery.shipping-method.delete": {
+   "result": "passed"
+  },
+  "delivery.shipping-method.get": {
+   "result": "passed"
+  },
+  "delivery.shipping-method.getMany": {
+   "result": "passed"
+  },
+  "delivery.shipping-method.search": {
+   "result": "passed"
+  },
+  "delivery.shipping-method.update": {
+   "result": "passed"
+  },
+  "document.document-base-config-sales-channel.aggregate": {
+   "result": "passed"
+  },
+  "document.document-base-config-sales-channel.create": {
+   "result": "passed"
+  },
+  "document.document-base-config-sales-channel.delete": {
+   "result": "passed"
+  },
+  "document.document-base-config-sales-channel.get": {
+   "result": "passed"
+  },
+  "document.document-base-config-sales-channel.getMany": {
+   "result": "passed"
+  },
+  "document.document-base-config-sales-channel.search": {
+   "result": "passed"
+  },
+  "document.document-base-config-sales-channel.update": {
+   "result": "passed"
+  },
+  "document.document-base-config.aggregate": {
+   "result": "passed"
+  },
+  "document.document-base-config.create": {
+   "result": "passed"
+  },
+  "document.document-base-config.delete": {
+   "result": "passed"
+  },
+  "document.document-base-config.get": {
+   "result": "passed"
+  },
+  "document.document-base-config.getMany": {
+   "result": "passed"
+  },
+  "document.document-base-config.search": {
+   "result": "passed"
+  },
+  "document.document-base-config.update": {
+   "result": "passed"
+  },
+  "document.document-file.aggregate": {
+   "result": "passed"
+  },
+  "document.document-file.create": {
+   "result": "passed"
+  },
+  "document.document-file.delete": {
+   "result": "refused by Shopware",
+   "answer": "currently in use by"
+  },
+  "document.document-file.get": {
+   "result": "passed"
+  },
+  "document.document-file.getMany": {
+   "result": "passed"
+  },
+  "document.document-file.search": {
+   "result": "passed"
+  },
+  "document.document-file.update": {
+   "result": "passed"
+  },
+  "document.document-type.aggregate": {
+   "result": "passed"
+  },
+  "document.document-type.create": {
+   "result": "passed"
+  },
+  "document.document-type.delete": {
+   "result": "passed"
+  },
+  "document.document-type.get": {
+   "result": "passed"
+  },
+  "document.document-type.getMany": {
+   "result": "passed"
+  },
+  "document.document-type.search": {
+   "result": "passed"
+  },
+  "document.document-type.update": {
+   "result": "passed"
+  },
+  "document.document.aggregate": {
+   "result": "passed"
+  },
+  "document.document.create": {
+   "result": "passed"
+  },
+  "document.document.createDocument": {
+   "result": "passed"
+  },
+  "document.document.createDocumentV2": {
+   "result": "passed"
+  },
+  "document.document.delete": {
+   "result": "passed"
+  },
+  "document.document.documentTypesV2": {
+   "result": "passed"
+  },
+  "document.document.get": {
+   "result": "passed"
+  },
+  "document.document.getMany": {
+   "result": "passed"
+  },
+  "document.document.patternCollisions": {
+   "result": "passed"
+  },
+  "document.document.previewDocumentV2": {
+   "result": "passed"
+  },
+  "document.document.search": {
+   "result": "passed"
+  },
+  "document.document.update": {
+   "result": "passed"
+  },
+  "download.document.downloadDocument": {
+   "result": "passed"
+  },
+  "download.document.downloadDocumentV2": {
+   "result": "passed"
+  },
+  "download.media.downloadMedia": {
+   "result": "passed"
+  },
+  "extension.app-shipping-method.aggregate": {
+   "result": "passed"
+  },
+  "extension.app-shipping-method.create": {
+   "result": "passed"
+  },
+  "extension.app-shipping-method.delete": {
+   "result": "passed"
+  },
+  "extension.app-shipping-method.get": {
+   "result": "passed"
+  },
+  "extension.app-shipping-method.getMany": {
+   "result": "passed"
+  },
+  "extension.app-shipping-method.search": {
+   "result": "passed"
+  },
+  "extension.app-shipping-method.update": {
+   "result": "passed"
+  },
+  "extension.app-template.aggregate": {
+   "result": "passed"
+  },
+  "extension.app-template.create": {
+   "result": "passed"
+  },
+  "extension.app-template.delete": {
+   "result": "passed"
+  },
+  "extension.app-template.get": {
+   "result": "passed"
+  },
+  "extension.app-template.getMany": {
+   "result": "passed"
+  },
+  "extension.app-template.search": {
+   "result": "passed"
+  },
+  "extension.app-template.update": {
+   "result": "passed"
+  },
+  "extension.script.aggregate": {
+   "result": "passed"
+  },
+  "extension.script.create": {
+   "result": "passed"
+  },
+  "extension.script.delete": {
+   "result": "passed"
+  },
+  "extension.script.get": {
+   "result": "passed"
+  },
+  "extension.script.getMany": {
+   "result": "passed"
+  },
+  "extension.script.search": {
+   "result": "passed"
+  },
+  "extension.script.update": {
+   "result": "passed"
+  },
+  "extension.webhook-event-log.aggregate": {
+   "result": "passed"
+  },
+  "extension.webhook-event-log.create": {
+   "result": "refused by Shopware",
+   "answer": "write-protected"
+  },
+  "extension.webhook-event-log.delete": {
+   "result": "refused by Shopware",
+   "answer": "HTTP 404"
+  },
+  "extension.webhook-event-log.get": {
+   "result": "refused by Shopware",
+   "answer": "HTTP 404"
+  },
+  "extension.webhook-event-log.getMany": {
+   "result": "passed"
+  },
+  "extension.webhook-event-log.search": {
+   "result": "passed"
+  },
+  "extension.webhook-event-log.update": {
+   "result": "refused by Shopware",
+   "answer": "no record with it"
+  },
+  "extension.webhook.aggregate": {
+   "result": "passed"
+  },
+  "extension.webhook.create": {
+   "result": "passed"
+  },
+  "extension.webhook.delete": {
+   "result": "passed"
+  },
+  "extension.webhook.get": {
+   "result": "passed"
+  },
+  "extension.webhook.getMany": {
+   "result": "passed"
+  },
+  "extension.webhook.search": {
+   "result": "passed"
+  },
+  "extension.webhook.update": {
+   "result": "passed"
+  },
+  "importexport.import-export-file.aggregate": {
+   "result": "passed"
+  },
+  "importexport.import-export-file.create": {
+   "result": "passed"
+  },
+  "importexport.import-export-file.delete": {
+   "result": "passed"
+  },
+  "importexport.import-export-file.get": {
+   "result": "passed"
+  },
+  "importexport.import-export-file.getMany": {
+   "result": "passed"
+  },
+  "importexport.import-export-file.search": {
+   "result": "passed"
+  },
+  "importexport.import-export-file.update": {
+   "result": "passed"
+  },
+  "importexport.import-export-log.aggregate": {
+   "result": "passed"
+  },
+  "importexport.import-export-log.create": {
+   "result": "refused by Shopware",
+   "answer": "API access for entity"
+  },
+  "importexport.import-export-log.delete": {
+   "result": "refused by Shopware",
+   "answer": "API access for entity"
+  },
+  "importexport.import-export-log.get": {
+   "result": "refused by Shopware",
+   "answer": "HTTP 404"
+  },
+  "importexport.import-export-log.getMany": {
+   "result": "passed"
+  },
+  "importexport.import-export-log.search": {
+   "result": "passed"
+  },
+  "importexport.import-export-log.update": {
+   "result": "refused by Shopware",
+   "answer": "API access for entity"
+  },
+  "importexport.import-export-profile.aggregate": {
+   "result": "passed"
+  },
+  "importexport.import-export-profile.create": {
+   "result": "passed"
+  },
+  "importexport.import-export-profile.delete": {
+   "result": "passed"
+  },
+  "importexport.import-export-profile.get": {
+   "result": "passed"
+  },
+  "importexport.import-export-profile.getMany": {
+   "result": "passed"
+  },
+  "importexport.import-export-profile.search": {
+   "result": "passed"
+  },
+  "importexport.import-export-profile.update": {
+   "result": "passed"
+  },
+  "info.api.mcpCapabilities": {
+   "result": "passed"
+  },
+  "info.api.mcpTools": {
+   "result": "passed"
+  },
+  "info.api.openapi": {
+   "result": "passed"
+  },
+  "info.api.routes": {
+   "result": "passed"
+  },
+  "info.check.checkEmail": {
+   "result": "passed"
+  },
+  "info.check.uneceCodes": {
+   "result": "passed"
+  },
+  "info.events.events": {
+   "result": "passed"
+  },
+  "info.events.flowActions": {
+   "result": "passed"
+  },
+  "info.queue.messageStats": {
+   "result": "passed"
+  },
+  "info.queue.queueSize": {
+   "result": "passed"
+  },
+  "info.shop.health": {
+   "result": "passed"
+  },
+  "info.shop.isSso": {
+   "result": "passed"
+  },
+  "info.shop.shopConfig": {
+   "result": "passed"
+  },
+  "info.shop.ssoConfig": {
+   "result": "passed"
+  },
+  "info.shop.systemHealth": {
+   "result": "passed"
+  },
+  "info.shop.version": {
+   "result": "passed"
+  },
+  "localization.country-state.aggregate": {
+   "result": "passed"
+  },
+  "localization.country-state.create": {
+   "result": "passed"
+  },
+  "localization.country-state.delete": {
+   "result": "passed"
+  },
+  "localization.country-state.get": {
+   "result": "passed"
+  },
+  "localization.country-state.getMany": {
+   "result": "passed"
+  },
+  "localization.country-state.search": {
+   "result": "passed"
+  },
+  "localization.country-state.update": {
+   "result": "passed"
+  },
+  "localization.country.aggregate": {
+   "result": "passed"
+  },
+  "localization.country.create": {
+   "result": "passed"
+  },
+  "localization.country.delete": {
+   "result": "passed"
+  },
+  "localization.country.get": {
+   "result": "passed"
+  },
+  "localization.country.getMany": {
+   "result": "passed"
+  },
+  "localization.country.search": {
+   "result": "passed"
+  },
+  "localization.country.update": {
+   "result": "passed"
+  },
+  "localization.currency-country-rounding.aggregate": {
+   "result": "passed"
+  },
+  "localization.currency-country-rounding.create": {
+   "result": "passed"
+  },
+  "localization.currency-country-rounding.delete": {
+   "result": "passed"
+  },
+  "localization.currency-country-rounding.get": {
+   "result": "passed"
+  },
+  "localization.currency-country-rounding.getMany": {
+   "result": "passed"
+  },
+  "localization.currency-country-rounding.search": {
+   "result": "passed"
+  },
+  "localization.currency-country-rounding.update": {
+   "result": "passed"
+  },
+  "localization.currency.aggregate": {
+   "result": "passed"
+  },
+  "localization.currency.create": {
+   "result": "passed"
+  },
+  "localization.currency.delete": {
+   "result": "passed"
+  },
+  "localization.currency.get": {
+   "result": "passed"
+  },
+  "localization.currency.getMany": {
+   "result": "passed"
+  },
+  "localization.currency.search": {
+   "result": "passed"
+  },
+  "localization.currency.update": {
+   "result": "passed"
+  },
+  "localization.language.aggregate": {
+   "result": "passed"
+  },
+  "localization.language.create": {
+   "result": "passed"
+  },
+  "localization.language.delete": {
+   "result": "passed"
+  },
+  "localization.language.deleteTranslation": {
+   "result": "passed"
+  },
+  "localization.language.get": {
+   "result": "passed"
+  },
+  "localization.language.getMany": {
+   "result": "passed"
+  },
+  "localization.language.installTranslations": {
+   "result": "passed"
+  },
+  "localization.language.listTranslations": {
+   "result": "passed"
+  },
+  "localization.language.search": {
+   "result": "passed"
+  },
+  "localization.language.translationMeta": {
+   "result": "passed"
+  },
+  "localization.language.update": {
+   "result": "passed"
+  },
+  "localization.language.updateTranslations": {
+   "result": "passed"
+  },
+  "localization.locale.aggregate": {
+   "result": "passed"
+  },
+  "localization.locale.create": {
+   "result": "passed"
+  },
+  "localization.locale.delete": {
+   "result": "passed"
+  },
+  "localization.locale.get": {
+   "result": "passed"
+  },
+  "localization.locale.getMany": {
+   "result": "passed"
+  },
+  "localization.locale.search": {
+   "result": "passed"
+  },
+  "localization.locale.update": {
+   "result": "passed"
+  },
+  "localization.snippet-set.aggregate": {
+   "result": "passed"
+  },
+  "localization.snippet-set.create": {
+   "result": "passed"
+  },
+  "localization.snippet-set.delete": {
+   "result": "passed"
+  },
+  "localization.snippet-set.get": {
+   "result": "passed"
+  },
+  "localization.snippet-set.getMany": {
+   "result": "passed"
+  },
+  "localization.snippet-set.search": {
+   "result": "passed"
+  },
+  "localization.snippet-set.update": {
+   "result": "passed"
+  },
+  "localization.snippet.aggregate": {
+   "result": "passed"
+  },
+  "localization.snippet.create": {
+   "result": "passed"
+  },
+  "localization.snippet.delete": {
+   "result": "passed"
+  },
+  "localization.snippet.get": {
+   "result": "passed"
+  },
+  "localization.snippet.getMany": {
+   "result": "passed"
+  },
+  "localization.snippet.search": {
+   "result": "passed"
+  },
+  "localization.snippet.update": {
+   "result": "passed"
+  },
+  "mail.mail-header-footer.aggregate": {
+   "result": "passed"
+  },
+  "mail.mail-header-footer.create": {
+   "result": "passed"
+  },
+  "mail.mail-header-footer.delete": {
+   "result": "passed"
+  },
+  "mail.mail-header-footer.get": {
+   "result": "passed"
+  },
+  "mail.mail-header-footer.getMany": {
+   "result": "passed"
+  },
+  "mail.mail-header-footer.search": {
+   "result": "passed"
+  },
+  "mail.mail-header-footer.update": {
+   "result": "passed"
+  },
+  "mail.mail-template-type.aggregate": {
+   "result": "passed"
+  },
+  "mail.mail-template-type.create": {
+   "result": "passed"
+  },
+  "mail.mail-template-type.delete": {
+   "result": "passed"
+  },
+  "mail.mail-template-type.get": {
+   "result": "passed"
+  },
+  "mail.mail-template-type.getMany": {
+   "result": "passed"
+  },
+  "mail.mail-template-type.search": {
+   "result": "passed"
+  },
+  "mail.mail-template-type.update": {
+   "result": "passed"
+  },
+  "mail.mail-template.aggregate": {
+   "result": "passed"
+  },
+  "mail.mail-template.buildMail": {
+   "result": "passed"
+  },
+  "mail.mail-template.create": {
+   "result": "passed"
+  },
+  "mail.mail-template.delete": {
+   "result": "passed"
+  },
+  "mail.mail-template.get": {
+   "result": "passed"
+  },
+  "mail.mail-template.getMany": {
+   "result": "passed"
+  },
+  "mail.mail-template.mailVariables": {
+   "result": "passed"
+  },
+  "mail.mail-template.previewMail": {
+   "result": "passed"
+  },
+  "mail.mail-template.search": {
+   "result": "passed"
+  },
+  "mail.mail-template.sendMail": {
+   "result": "passed"
+  },
+  "mail.mail-template.sendTemplate": {
+   "result": "passed"
+  },
+  "mail.mail-template.simulateMail": {
+   "result": "passed"
+  },
+  "mail.mail-template.update": {
+   "result": "passed"
+  },
+  "mail.mail-template.validateMail": {
+   "result": "passed"
+  },
+  "maintenance.cache.cacheInfo": {
+   "result": "passed"
+  },
+  "maintenance.cache.cleanupCache": {
+   "result": "passed"
+  },
+  "maintenance.cache.clearCache": {
+   "result": "passed"
+  },
+  "maintenance.cache.clearCacheDelayed": {
+   "result": "passed"
+  },
+  "maintenance.cache.clearContainerCache": {
+   "result": "passed"
+  },
+  "maintenance.counter.decrementCounter": {
+   "result": "passed"
+  },
+  "maintenance.counter.deleteCounters": {
+   "result": "passed"
+  },
+  "maintenance.counter.incrementCounter": {
+   "result": "passed"
+  },
+  "maintenance.counter.readCounters": {
+   "result": "passed"
+  },
+  "maintenance.counter.resetCounters": {
+   "result": "passed"
+  },
+  "maintenance.index.indexProducts": {
+   "result": "passed"
+  },
+  "maintenance.index.iterateIndexer": {
+   "result": "passed"
+  },
+  "maintenance.index.runIndexers": {
+   "result": "passed"
+  },
+  "maintenance.index.runIndexing": {
+   "result": "passed"
+  },
+  "maintenance.queue.consumeMessages": {
+   "result": "passed"
+  },
+  "maintenance.tasks.runTasks": {
+   "result": "passed"
+  },
+  "maintenance.tasks.taskInterval": {
+   "result": "passed"
+  },
+  "media.media-default-folder.aggregate": {
+   "result": "passed"
+  },
+  "media.media-default-folder.create": {
+   "result": "passed"
+  },
+  "media.media-default-folder.delete": {
+   "result": "passed"
+  },
+  "media.media-default-folder.get": {
+   "result": "passed"
+  },
+  "media.media-default-folder.getMany": {
+   "result": "passed"
+  },
+  "media.media-default-folder.search": {
+   "result": "passed"
+  },
+  "media.media-default-folder.update": {
+   "result": "passed"
+  },
+  "media.media-folder-configuration.aggregate": {
+   "result": "passed"
+  },
+  "media.media-folder-configuration.create": {
+   "result": "passed"
+  },
+  "media.media-folder-configuration.delete": {
+   "result": "passed"
+  },
+  "media.media-folder-configuration.get": {
+   "result": "passed"
+  },
+  "media.media-folder-configuration.getMany": {
+   "result": "passed"
+  },
+  "media.media-folder-configuration.search": {
+   "result": "passed"
+  },
+  "media.media-folder-configuration.update": {
+   "result": "passed"
+  },
+  "media.media-folder.aggregate": {
+   "result": "passed"
+  },
+  "media.media-folder.create": {
+   "result": "passed"
+  },
+  "media.media-folder.delete": {
+   "result": "passed"
+  },
+  "media.media-folder.get": {
+   "result": "passed"
+  },
+  "media.media-folder.getMany": {
+   "result": "passed"
+  },
+  "media.media-folder.search": {
+   "result": "passed"
+  },
+  "media.media-folder.update": {
+   "result": "passed"
+  },
+  "media.media-thumbnail-size.aggregate": {
+   "result": "passed"
+  },
+  "media.media-thumbnail-size.create": {
+   "result": "passed"
+  },
+  "media.media-thumbnail-size.delete": {
+   "result": "passed"
+  },
+  "media.media-thumbnail-size.get": {
+   "result": "passed"
+  },
+  "media.media-thumbnail-size.getMany": {
+   "result": "passed"
+  },
+  "media.media-thumbnail-size.search": {
+   "result": "passed"
+  },
+  "media.media-thumbnail-size.update": {
+   "result": "passed"
+  },
+  "media.media-thumbnail.aggregate": {
+   "result": "passed"
+  },
+  "media.media-thumbnail.create": {
+   "result": "refused by Shopware",
+   "answer": "write-protected"
+  },
+  "media.media-thumbnail.delete": {
+   "result": "refused by Shopware",
+   "answer": "HTTP 404"
+  },
+  "media.media-thumbnail.get": {
+   "result": "passed"
+  },
+  "media.media-thumbnail.getMany": {
+   "result": "passed"
+  },
+  "media.media-thumbnail.search": {
+   "result": "passed"
+  },
+  "media.media-thumbnail.update": {
+   "result": "passed"
+  },
+  "media.media.addThumbnails": {
+   "result": "passed"
+  },
+  "media.media.aggregate": {
+   "result": "passed"
+  },
+  "media.media.convertCaptions": {
+   "result": "refused by Shopware",
+   "answer": "No route found"
+  },
+  "media.media.create": {
+   "result": "passed"
+  },
+  "media.media.delete": {
+   "result": "passed"
+  },
+  "media.media.deleteThumbnails": {
+   "result": "passed"
+  },
+  "media.media.finalizeUpload": {
+   "result": "refused by Shopware",
+   "answer": "Could not verify uploaded file"
+  },
+  "media.media.get": {
+   "result": "passed"
+  },
+  "media.media.getMany": {
+   "result": "passed"
+  },
+  "media.media.linkMedia": {
+   "result": "passed"
+  },
+  "media.media.mediaFromContent": {
+   "result": "passed"
+  },
+  "media.media.mediaFromUrl": {
+   "result": "passed"
+  },
+  "media.media.prepareDownload": {
+   "result": "passed"
+  },
+  "media.media.presignUpload": {
+   "result": "refused by Shopware",
+   "answer": "Presigned upload is disabled"
+  },
+  "media.media.readCaptions": {
+   "result": "refused by Shopware",
+   "answer": "No route found"
+  },
+  "media.media.search": {
+   "result": "passed"
+  },
+  "media.media.setVideoCaptions": {
+   "result": "refused by Shopware",
+   "answer": "No route found"
+  },
+  "media.media.setVideoCover": {
+   "result": "passed"
+  },
+  "media.media.update": {
+   "result": "passed"
+  },
+  "merchandising.product-cross-selling-assigned-products.aggregate": {
+   "result": "passed"
+  },
+  "merchandising.product-cross-selling-assigned-products.create": {
+   "result": "passed"
+  },
+  "merchandising.product-cross-selling-assigned-products.delete": {
+   "result": "passed"
+  },
+  "merchandising.product-cross-selling-assigned-products.get": {
+   "result": "passed"
+  },
+  "merchandising.product-cross-selling-assigned-products.getMany": {
+   "result": "passed"
+  },
+  "merchandising.product-cross-selling-assigned-products.search": {
+   "result": "passed"
+  },
+  "merchandising.product-cross-selling-assigned-products.update": {
+   "result": "passed"
+  },
+  "merchandising.product-cross-selling.aggregate": {
+   "result": "passed"
+  },
+  "merchandising.product-cross-selling.create": {
+   "result": "passed"
+  },
+  "merchandising.product-cross-selling.delete": {
+   "result": "passed"
+  },
+  "merchandising.product-cross-selling.get": {
+   "result": "passed"
+  },
+  "merchandising.product-cross-selling.getMany": {
+   "result": "passed"
+  },
+  "merchandising.product-cross-selling.search": {
+   "result": "passed"
+  },
+  "merchandising.product-cross-selling.update": {
+   "result": "passed"
+  },
+  "merchandising.product-export.aggregate": {
+   "result": "passed"
+  },
+  "merchandising.product-export.create": {
+   "result": "passed"
+  },
+  "merchandising.product-export.delete": {
+   "result": "passed"
+  },
+  "merchandising.product-export.get": {
+   "result": "passed"
+  },
+  "merchandising.product-export.getMany": {
+   "result": "passed"
+  },
+  "merchandising.product-export.search": {
+   "result": "passed"
+  },
+  "merchandising.product-export.update": {
+   "result": "passed"
+  },
+  "merchandising.product-export.validateExport": {
+   "result": "passed"
+  },
+  "merchandising.product-manufacturer.aggregate": {
+   "result": "passed"
+  },
+  "merchandising.product-manufacturer.create": {
+   "result": "passed"
+  },
+  "merchandising.product-manufacturer.delete": {
+   "result": "passed"
+  },
+  "merchandising.product-manufacturer.get": {
+   "result": "passed"
+  },
+  "merchandising.product-manufacturer.getMany": {
+   "result": "passed"
+  },
+  "merchandising.product-manufacturer.search": {
+   "result": "passed"
+  },
+  "merchandising.product-manufacturer.update": {
+   "result": "passed"
+  },
+  "merchandising.product-review.aggregate": {
+   "result": "passed"
+  },
+  "merchandising.product-review.create": {
+   "result": "passed"
+  },
+  "merchandising.product-review.delete": {
+   "result": "passed"
+  },
+  "merchandising.product-review.get": {
+   "result": "passed"
+  },
+  "merchandising.product-review.getMany": {
+   "result": "passed"
+  },
+  "merchandising.product-review.search": {
+   "result": "passed"
+  },
+  "merchandising.product-review.update": {
+   "result": "passed"
+  },
+  "merchandising.product-sorting.aggregate": {
+   "result": "passed"
+  },
+  "merchandising.product-sorting.create": {
+   "result": "passed"
+  },
+  "merchandising.product-sorting.delete": {
+   "result": "passed"
+  },
+  "merchandising.product-sorting.get": {
+   "result": "passed"
+  },
+  "merchandising.product-sorting.getMany": {
+   "result": "passed"
+  },
+  "merchandising.product-sorting.search": {
+   "result": "passed"
+  },
+  "merchandising.product-sorting.update": {
+   "result": "passed"
+  },
+  "merchandising.product-stream-filter.aggregate": {
+   "result": "passed"
+  },
+  "merchandising.product-stream-filter.create": {
+   "result": "passed"
+  },
+  "merchandising.product-stream-filter.delete": {
+   "result": "passed"
+  },
+  "merchandising.product-stream-filter.get": {
+   "result": "passed"
+  },
+  "merchandising.product-stream-filter.getMany": {
+   "result": "passed"
+  },
+  "merchandising.product-stream-filter.search": {
+   "result": "passed"
+  },
+  "merchandising.product-stream-filter.update": {
+   "result": "passed"
+  },
+  "merchandising.product-stream.aggregate": {
+   "result": "passed"
+  },
+  "merchandising.product-stream.create": {
+   "result": "passed"
+  },
+  "merchandising.product-stream.delete": {
+   "result": "passed"
+  },
+  "merchandising.product-stream.get": {
+   "result": "passed"
+  },
+  "merchandising.product-stream.getMany": {
+   "result": "passed"
+  },
+  "merchandising.product-stream.search": {
+   "result": "passed"
+  },
+  "merchandising.product-stream.update": {
+   "result": "passed"
+  },
+  "numberrange.number-range-sales-channel.aggregate": {
+   "result": "passed"
+  },
+  "numberrange.number-range-sales-channel.create": {
+   "result": "passed"
+  },
+  "numberrange.number-range-sales-channel.delete": {
+   "result": "passed"
+  },
+  "numberrange.number-range-sales-channel.get": {
+   "result": "passed"
+  },
+  "numberrange.number-range-sales-channel.getMany": {
+   "result": "passed"
+  },
+  "numberrange.number-range-sales-channel.search": {
+   "result": "passed"
+  },
+  "numberrange.number-range-sales-channel.update": {
+   "result": "passed"
+  },
+  "numberrange.number-range-state.aggregate": {
+   "result": "passed"
+  },
+  "numberrange.number-range-state.create": {
+   "result": "refused by Shopware",
+   "answer": "UpdateCommand"
+  },
+  "numberrange.number-range-state.delete": {
+   "result": "refused by Shopware",
+   "answer": "numberRangeId"
+  },
+  "numberrange.number-range-state.get": {
+   "result": "refused by Shopware",
+   "answer": "HTTP 404"
+  },
+  "numberrange.number-range-state.getMany": {
+   "result": "passed"
+  },
+  "numberrange.number-range-state.search": {
+   "result": "passed"
+  },
+  "numberrange.number-range-state.update": {
+   "result": "refused by Shopware",
+   "answer": "numberRangeId"
+  },
+  "numberrange.number-range-type.aggregate": {
+   "result": "passed"
+  },
+  "numberrange.number-range-type.create": {
+   "result": "passed"
+  },
+  "numberrange.number-range-type.delete": {
+   "result": "passed"
+  },
+  "numberrange.number-range-type.get": {
+   "result": "passed"
+  },
+  "numberrange.number-range-type.getMany": {
+   "result": "passed"
+  },
+  "numberrange.number-range-type.search": {
+   "result": "passed"
+  },
+  "numberrange.number-range-type.update": {
+   "result": "passed"
+  },
+  "numberrange.number-range.aggregate": {
+   "result": "passed"
+  },
+  "numberrange.number-range.create": {
+   "result": "passed"
+  },
+  "numberrange.number-range.delete": {
+   "result": "passed"
+  },
+  "numberrange.number-range.get": {
+   "result": "passed"
+  },
+  "numberrange.number-range.getMany": {
+   "result": "passed"
+  },
+  "numberrange.number-range.previewPattern": {
+   "result": "passed"
+  },
+  "numberrange.number-range.reserveNumber": {
+   "result": "passed"
+  },
+  "numberrange.number-range.search": {
+   "result": "passed"
+  },
+  "numberrange.number-range.update": {
+   "result": "passed"
+  },
+  "order.order-address.aggregate": {
+   "result": "passed"
+  },
+  "order.order-address.create": {
+   "result": "passed"
+  },
+  "order.order-address.delete": {
+   "result": "refused by Shopware",
+   "answer": "currently in use by"
+  },
+  "order.order-address.get": {
+   "result": "passed"
+  },
+  "order.order-address.getMany": {
+   "result": "passed"
+  },
+  "order.order-address.search": {
+   "result": "passed"
+  },
+  "order.order-address.update": {
+   "result": "passed"
+  },
+  "order.order-customer.aggregate": {
+   "result": "passed"
+  },
+  "order.order-customer.create": {
+   "result": "passed"
+  },
+  "order.order-customer.delete": {
+   "result": "passed"
+  },
+  "order.order-customer.get": {
+   "result": "passed"
+  },
+  "order.order-customer.getMany": {
+   "result": "passed"
+  },
+  "order.order-customer.search": {
+   "result": "passed"
+  },
+  "order.order-customer.update": {
+   "result": "passed"
+  },
+  "order.order-line-item-download.aggregate": {
+   "result": "passed"
+  },
+  "order.order-line-item-download.create": {
+   "result": "passed"
+  },
+  "order.order-line-item-download.delete": {
+   "result": "passed"
+  },
+  "order.order-line-item-download.get": {
+   "result": "passed"
+  },
+  "order.order-line-item-download.getMany": {
+   "result": "passed"
+  },
+  "order.order-line-item-download.search": {
+   "result": "passed"
+  },
+  "order.order-line-item-download.update": {
+   "result": "passed"
+  },
+  "order.order-line-item.aggregate": {
+   "result": "passed"
+  },
+  "order.order-line-item.create": {
+   "result": "passed"
+  },
+  "order.order-line-item.delete": {
+   "result": "passed"
+  },
+  "order.order-line-item.get": {
+   "result": "passed"
+  },
+  "order.order-line-item.getMany": {
+   "result": "passed"
+  },
+  "order.order-line-item.search": {
+   "result": "passed"
+  },
+  "order.order-line-item.update": {
+   "result": "passed"
+  },
+  "order.order.aggregate": {
+   "result": "passed"
+  },
+  "order.order.changeOrderAddresses": {
+   "result": "passed"
+  },
+  "order.order.changeOrderStatus": {
+   "result": "passed"
+  },
+  "order.order.create": {
+   "result": "passed"
+  },
+  "order.order.delete": {
+   "result": "passed"
+  },
+  "order.order.get": {
+   "result": "passed"
+  },
+  "order.order.getMany": {
+   "result": "passed"
+  },
+  "order.order.search": {
+   "result": "passed"
+  },
+  "order.order.update": {
+   "result": "passed"
+  },
+  "payment.order-transaction-capture-refund-position.aggregate": {
+   "result": "passed"
+  },
+  "payment.order-transaction-capture-refund-position.create": {
+   "result": "passed"
+  },
+  "payment.order-transaction-capture-refund-position.delete": {
+   "result": "passed"
+  },
+  "payment.order-transaction-capture-refund-position.get": {
+   "result": "passed"
+  },
+  "payment.order-transaction-capture-refund-position.getMany": {
+   "result": "passed"
+  },
+  "payment.order-transaction-capture-refund-position.search": {
+   "result": "passed"
+  },
+  "payment.order-transaction-capture-refund-position.update": {
+   "result": "passed"
+  },
+  "payment.order-transaction-capture-refund.aggregate": {
+   "result": "passed"
+  },
+  "payment.order-transaction-capture-refund.create": {
+   "result": "passed"
+  },
+  "payment.order-transaction-capture-refund.delete": {
+   "result": "passed"
+  },
+  "payment.order-transaction-capture-refund.get": {
+   "result": "passed"
+  },
+  "payment.order-transaction-capture-refund.getMany": {
+   "result": "passed"
+  },
+  "payment.order-transaction-capture-refund.refundPayment": {
+   "result": "refused by Shopware",
+   "answer": "Unknown refund handler"
+  },
+  "payment.order-transaction-capture-refund.search": {
+   "result": "passed"
+  },
+  "payment.order-transaction-capture-refund.update": {
+   "result": "passed"
+  },
+  "payment.order-transaction-capture.aggregate": {
+   "result": "passed"
+  },
+  "payment.order-transaction-capture.create": {
+   "result": "passed"
+  },
+  "payment.order-transaction-capture.delete": {
+   "result": "passed"
+  },
+  "payment.order-transaction-capture.get": {
+   "result": "passed"
+  },
+  "payment.order-transaction-capture.getMany": {
+   "result": "passed"
+  },
+  "payment.order-transaction-capture.search": {
+   "result": "passed"
+  },
+  "payment.order-transaction-capture.update": {
+   "result": "passed"
+  },
+  "payment.order-transaction.aggregate": {
+   "result": "passed"
+  },
+  "payment.order-transaction.changePaymentStatus": {
+   "result": "passed"
+  },
+  "payment.order-transaction.create": {
+   "result": "passed"
+  },
+  "payment.order-transaction.delete": {
+   "result": "passed"
+  },
+  "payment.order-transaction.get": {
+   "result": "passed"
+  },
+  "payment.order-transaction.getMany": {
+   "result": "passed"
+  },
+  "payment.order-transaction.search": {
+   "result": "passed"
+  },
+  "payment.order-transaction.update": {
+   "result": "passed"
+  },
+  "payment.payment-method.aggregate": {
+   "result": "passed"
+  },
+  "payment.payment-method.create": {
+   "result": "passed"
+  },
+  "payment.payment-method.delete": {
+   "result": "passed"
+  },
+  "payment.payment-method.get": {
+   "result": "passed"
+  },
+  "payment.payment-method.getMany": {
+   "result": "passed"
+  },
+  "payment.payment-method.search": {
+   "result": "passed"
+  },
+  "payment.payment-method.update": {
+   "result": "passed"
+  },
+  "product.product-configurator-setting.aggregate": {
+   "result": "passed"
+  },
+  "product.product-configurator-setting.create": {
+   "result": "passed"
+  },
+  "product.product-configurator-setting.delete": {
+   "result": "passed"
+  },
+  "product.product-configurator-setting.get": {
+   "result": "passed"
+  },
+  "product.product-configurator-setting.getMany": {
+   "result": "passed"
+  },
+  "product.product-configurator-setting.search": {
+   "result": "passed"
+  },
+  "product.product-configurator-setting.update": {
+   "result": "passed"
+  },
+  "product.product-document.aggregate": {
+   "result": "passed"
+  },
+  "product.product-document.create": {
+   "result": "passed"
+  },
+  "product.product-document.delete": {
+   "result": "passed"
+  },
+  "product.product-document.get": {
+   "result": "passed"
+  },
+  "product.product-document.getMany": {
+   "result": "passed"
+  },
+  "product.product-document.search": {
+   "result": "passed"
+  },
+  "product.product-document.update": {
+   "result": "passed"
+  },
+  "product.product-download.aggregate": {
+   "result": "passed"
+  },
+  "product.product-download.create": {
+   "result": "passed"
+  },
+  "product.product-download.delete": {
+   "result": "passed"
+  },
+  "product.product-download.get": {
+   "result": "passed"
+  },
+  "product.product-download.getMany": {
+   "result": "passed"
+  },
+  "product.product-download.search": {
+   "result": "passed"
+  },
+  "product.product-download.update": {
+   "result": "passed"
+  },
+  "product.product-feature-set.aggregate": {
+   "result": "passed"
+  },
+  "product.product-feature-set.create": {
+   "result": "passed"
+  },
+  "product.product-feature-set.delete": {
+   "result": "passed"
+  },
+  "product.product-feature-set.get": {
+   "result": "passed"
+  },
+  "product.product-feature-set.getMany": {
+   "result": "passed"
+  },
+  "product.product-feature-set.search": {
+   "result": "passed"
+  },
+  "product.product-feature-set.update": {
+   "result": "passed"
+  },
+  "product.product-media.aggregate": {
+   "result": "passed"
+  },
+  "product.product-media.create": {
+   "result": "passed"
+  },
+  "product.product-media.delete": {
+   "result": "passed"
+  },
+  "product.product-media.get": {
+   "result": "passed"
+  },
+  "product.product-media.getMany": {
+   "result": "passed"
+  },
+  "product.product-media.search": {
+   "result": "passed"
+  },
+  "product.product-media.update": {
+   "result": "passed"
+  },
+  "product.product-price.aggregate": {
+   "result": "passed"
+  },
+  "product.product-price.create": {
+   "result": "passed"
+  },
+  "product.product-price.delete": {
+   "result": "passed"
+  },
+  "product.product-price.get": {
+   "result": "passed"
+  },
+  "product.product-price.getMany": {
+   "result": "passed"
+  },
+  "product.product-price.search": {
+   "result": "passed"
+  },
+  "product.product-price.update": {
+   "result": "passed"
+  },
+  "product.product-visibility.aggregate": {
+   "result": "passed"
+  },
+  "product.product-visibility.create": {
+   "result": "passed"
+  },
+  "product.product-visibility.delete": {
+   "result": "passed"
+  },
+  "product.product-visibility.get": {
+   "result": "passed"
+  },
+  "product.product-visibility.getMany": {
+   "result": "passed"
+  },
+  "product.product-visibility.search": {
+   "result": "passed"
+  },
+  "product.product-visibility.update": {
+   "result": "passed"
+  },
+  "product.product.aggregate": {
+   "result": "passed"
+  },
+  "product.product.create": {
+   "result": "passed"
+  },
+  "product.product.delete": {
+   "result": "passed"
+  },
+  "product.product.get": {
+   "result": "passed"
+  },
+  "product.product.getMany": {
+   "result": "passed"
+  },
+  "product.product.search": {
+   "result": "passed"
+  },
+  "product.product.update": {
+   "result": "passed"
+  },
+  "promotion.promotion-discount-prices.aggregate": {
+   "result": "passed"
+  },
+  "promotion.promotion-discount-prices.create": {
+   "result": "passed"
+  },
+  "promotion.promotion-discount-prices.delete": {
+   "result": "passed"
+  },
+  "promotion.promotion-discount-prices.get": {
+   "result": "passed"
+  },
+  "promotion.promotion-discount-prices.getMany": {
+   "result": "passed"
+  },
+  "promotion.promotion-discount-prices.search": {
+   "result": "passed"
+  },
+  "promotion.promotion-discount-prices.update": {
+   "result": "passed"
+  },
+  "promotion.promotion-discount.aggregate": {
+   "result": "passed"
+  },
+  "promotion.promotion-discount.create": {
+   "result": "passed"
+  },
+  "promotion.promotion-discount.delete": {
+   "result": "passed"
+  },
+  "promotion.promotion-discount.get": {
+   "result": "passed"
+  },
+  "promotion.promotion-discount.getMany": {
+   "result": "passed"
+  },
+  "promotion.promotion-discount.search": {
+   "result": "passed"
+  },
+  "promotion.promotion-discount.update": {
+   "result": "passed"
+  },
+  "promotion.promotion-individual-code.aggregate": {
+   "result": "passed"
+  },
+  "promotion.promotion-individual-code.create": {
+   "result": "passed"
+  },
+  "promotion.promotion-individual-code.delete": {
+   "result": "passed"
+  },
+  "promotion.promotion-individual-code.get": {
+   "result": "passed"
+  },
+  "promotion.promotion-individual-code.getMany": {
+   "result": "passed"
+  },
+  "promotion.promotion-individual-code.search": {
+   "result": "passed"
+  },
+  "promotion.promotion-individual-code.update": {
+   "result": "passed"
+  },
+  "promotion.promotion-sales-channel.aggregate": {
+   "result": "passed"
+  },
+  "promotion.promotion-sales-channel.create": {
+   "result": "passed"
+  },
+  "promotion.promotion-sales-channel.delete": {
+   "result": "passed"
+  },
+  "promotion.promotion-sales-channel.get": {
+   "result": "passed"
+  },
+  "promotion.promotion-sales-channel.getMany": {
+   "result": "passed"
+  },
+  "promotion.promotion-sales-channel.search": {
+   "result": "passed"
+  },
+  "promotion.promotion-sales-channel.update": {
+   "result": "passed"
+  },
+  "promotion.promotion-setgroup.aggregate": {
+   "result": "passed"
+  },
+  "promotion.promotion-setgroup.create": {
+   "result": "passed"
+  },
+  "promotion.promotion-setgroup.delete": {
+   "result": "passed"
+  },
+  "promotion.promotion-setgroup.get": {
+   "result": "passed"
+  },
+  "promotion.promotion-setgroup.getMany": {
+   "result": "passed"
+  },
+  "promotion.promotion-setgroup.search": {
+   "result": "passed"
+  },
+  "promotion.promotion-setgroup.update": {
+   "result": "passed"
+  },
+  "promotion.promotion.aggregate": {
+   "result": "passed"
+  },
+  "promotion.promotion.create": {
+   "result": "passed"
+  },
+  "promotion.promotion.delete": {
+   "result": "passed"
+  },
+  "promotion.promotion.get": {
+   "result": "passed"
+  },
+  "promotion.promotion.getMany": {
+   "result": "passed"
+  },
+  "promotion.promotion.search": {
+   "result": "passed"
+  },
+  "promotion.promotion.update": {
+   "result": "passed"
+  },
+  "property.custom-entity.aggregate": {
+   "result": "passed"
+  },
+  "property.custom-entity.create": {
+   "result": "refused by Shopware",
+   "answer": "API access for entity"
+  },
+  "property.custom-entity.delete": {
+   "result": "refused by Shopware",
+   "answer": "API access for entity"
+  },
+  "property.custom-entity.get": {
+   "result": "refused by Shopware",
+   "answer": "HTTP 404"
+  },
+  "property.custom-entity.getMany": {
+   "result": "passed"
+  },
+  "property.custom-entity.search": {
+   "result": "passed"
+  },
+  "property.custom-entity.update": {
+   "result": "refused by Shopware",
+   "answer": "API access for entity"
+  },
+  "property.custom-field-set-relation.aggregate": {
+   "result": "passed"
+  },
+  "property.custom-field-set-relation.create": {
+   "result": "passed"
+  },
+  "property.custom-field-set-relation.delete": {
+   "result": "passed"
+  },
+  "property.custom-field-set-relation.get": {
+   "result": "passed"
+  },
+  "property.custom-field-set-relation.getMany": {
+   "result": "passed"
+  },
+  "property.custom-field-set-relation.search": {
+   "result": "passed"
+  },
+  "property.custom-field-set-relation.update": {
+   "result": "passed"
+  },
+  "property.custom-field-set.aggregate": {
+   "result": "passed"
+  },
+  "property.custom-field-set.create": {
+   "result": "passed"
+  },
+  "property.custom-field-set.delete": {
+   "result": "passed"
+  },
+  "property.custom-field-set.get": {
+   "result": "passed"
+  },
+  "property.custom-field-set.getMany": {
+   "result": "passed"
+  },
+  "property.custom-field-set.search": {
+   "result": "passed"
+  },
+  "property.custom-field-set.update": {
+   "result": "passed"
+  },
+  "property.custom-field.aggregate": {
+   "result": "passed"
+  },
+  "property.custom-field.create": {
+   "result": "passed"
+  },
+  "property.custom-field.delete": {
+   "result": "passed"
+  },
+  "property.custom-field.get": {
+   "result": "passed"
+  },
+  "property.custom-field.getMany": {
+   "result": "passed"
+  },
+  "property.custom-field.search": {
+   "result": "passed"
+  },
+  "property.custom-field.update": {
+   "result": "passed"
+  },
+  "property.property-group-option.aggregate": {
+   "result": "passed"
+  },
+  "property.property-group-option.create": {
+   "result": "passed"
+  },
+  "property.property-group-option.delete": {
+   "result": "passed"
+  },
+  "property.property-group-option.get": {
+   "result": "passed"
+  },
+  "property.property-group-option.getMany": {
+   "result": "passed"
+  },
+  "property.property-group-option.search": {
+   "result": "passed"
+  },
+  "property.property-group-option.update": {
+   "result": "passed"
+  },
+  "property.property-group.aggregate": {
+   "result": "passed"
+  },
+  "property.property-group.create": {
+   "result": "passed"
+  },
+  "property.property-group.delete": {
+   "result": "passed"
+  },
+  "property.property-group.get": {
+   "result": "passed"
+  },
+  "property.property-group.getMany": {
+   "result": "passed"
+  },
+  "property.property-group.search": {
+   "result": "passed"
+  },
+  "property.property-group.update": {
+   "result": "passed"
+  },
+  "property.tag.aggregate": {
+   "result": "passed"
+  },
+  "property.tag.create": {
+   "result": "passed"
+  },
+  "property.tag.delete": {
+   "result": "passed"
+  },
+  "property.tag.get": {
+   "result": "passed"
+  },
+  "property.tag.getMany": {
+   "result": "passed"
+  },
+  "property.tag.search": {
+   "result": "passed"
+  },
+  "property.tag.update": {
+   "result": "passed"
+  },
+  "property.unit.aggregate": {
+   "result": "passed"
+  },
+  "property.unit.create": {
+   "result": "passed"
+  },
+  "property.unit.delete": {
+   "result": "passed"
+  },
+  "property.unit.get": {
+   "result": "passed"
+  },
+  "property.unit.getMany": {
+   "result": "passed"
+  },
+  "property.unit.search": {
+   "result": "passed"
+  },
+  "property.unit.update": {
+   "result": "passed"
+  },
+  "request.delete": {
+   "result": "passed"
+  },
+  "request.get": {
+   "result": "passed"
+  },
+  "request.patch": {
+   "result": "passed"
+  },
+  "request.post": {
+   "result": "passed"
+  },
+  "request.put": {
+   "result": "refused by Shopware",
+   "answer": "No route found"
+  },
+  "rule.flow-sequence.aggregate": {
+   "result": "passed"
+  },
+  "rule.flow-sequence.create": {
+   "result": "passed"
+  },
+  "rule.flow-sequence.delete": {
+   "result": "passed"
+  },
+  "rule.flow-sequence.get": {
+   "result": "passed"
+  },
+  "rule.flow-sequence.getMany": {
+   "result": "passed"
+  },
+  "rule.flow-sequence.search": {
+   "result": "passed"
+  },
+  "rule.flow-sequence.update": {
+   "result": "passed"
+  },
+  "rule.flow-template.aggregate": {
+   "result": "passed"
+  },
+  "rule.flow-template.create": {
+   "result": "passed"
+  },
+  "rule.flow-template.delete": {
+   "result": "passed"
+  },
+  "rule.flow-template.get": {
+   "result": "passed"
+  },
+  "rule.flow-template.getMany": {
+   "result": "passed"
+  },
+  "rule.flow-template.search": {
+   "result": "passed"
+  },
+  "rule.flow-template.update": {
+   "result": "passed"
+  },
+  "rule.flow.aggregate": {
+   "result": "passed"
+  },
+  "rule.flow.create": {
+   "result": "passed"
+  },
+  "rule.flow.delete": {
+   "result": "passed"
+  },
+  "rule.flow.get": {
+   "result": "passed"
+  },
+  "rule.flow.getMany": {
+   "result": "passed"
+  },
+  "rule.flow.search": {
+   "result": "passed"
+  },
+  "rule.flow.update": {
+   "result": "passed"
+  },
+  "rule.rule-condition.aggregate": {
+   "result": "passed"
+  },
+  "rule.rule-condition.create": {
+   "result": "passed"
+  },
+  "rule.rule-condition.delete": {
+   "result": "passed"
+  },
+  "rule.rule-condition.get": {
+   "result": "passed"
+  },
+  "rule.rule-condition.getMany": {
+   "result": "passed"
+  },
+  "rule.rule-condition.search": {
+   "result": "passed"
+  },
+  "rule.rule-condition.update": {
+   "result": "passed"
+  },
+  "rule.rule.aggregate": {
+   "result": "passed"
+  },
+  "rule.rule.create": {
+   "result": "passed"
+  },
+  "rule.rule.delete": {
+   "result": "passed"
+  },
+  "rule.rule.get": {
+   "result": "passed"
+  },
+  "rule.rule.getMany": {
+   "result": "passed"
+  },
+  "rule.rule.search": {
+   "result": "passed"
+  },
+  "rule.rule.update": {
+   "result": "passed"
+  },
+  "saleschannel.sales-channel-analytics.aggregate": {
+   "result": "passed"
+  },
+  "saleschannel.sales-channel-analytics.create": {
+   "result": "passed"
+  },
+  "saleschannel.sales-channel-analytics.delete": {
+   "result": "passed"
+  },
+  "saleschannel.sales-channel-analytics.get": {
+   "result": "passed"
+  },
+  "saleschannel.sales-channel-analytics.getMany": {
+   "result": "passed"
+  },
+  "saleschannel.sales-channel-analytics.search": {
+   "result": "passed"
+  },
+  "saleschannel.sales-channel-analytics.update": {
+   "result": "passed"
+  },
+  "saleschannel.sales-channel-domain.aggregate": {
+   "result": "passed"
+  },
+  "saleschannel.sales-channel-domain.create": {
+   "result": "passed"
+  },
+  "saleschannel.sales-channel-domain.delete": {
+   "result": "passed"
+  },
+  "saleschannel.sales-channel-domain.get": {
+   "result": "passed"
+  },
+  "saleschannel.sales-channel-domain.getMany": {
+   "result": "passed"
+  },
+  "saleschannel.sales-channel-domain.search": {
+   "result": "passed"
+  },
+  "saleschannel.sales-channel-domain.update": {
+   "result": "passed"
+  },
+  "saleschannel.sales-channel-file.aggregate": {
+   "result": "passed"
+  },
+  "saleschannel.sales-channel-file.create": {
+   "result": "passed"
+  },
+  "saleschannel.sales-channel-file.delete": {
+   "result": "passed"
+  },
+  "saleschannel.sales-channel-file.get": {
+   "result": "passed"
+  },
+  "saleschannel.sales-channel-file.getMany": {
+   "result": "passed"
+  },
+  "saleschannel.sales-channel-file.search": {
+   "result": "passed"
+  },
+  "saleschannel.sales-channel-file.update": {
+   "result": "passed"
+  },
+  "saleschannel.sales-channel-tracking-customer.aggregate": {
+   "result": "passed"
+  },
+  "saleschannel.sales-channel-tracking-customer.create": {
+   "result": "passed"
+  },
+  "saleschannel.sales-channel-tracking-customer.delete": {
+   "result": "passed"
+  },
+  "saleschannel.sales-channel-tracking-customer.get": {
+   "result": "passed"
+  },
+  "saleschannel.sales-channel-tracking-customer.getMany": {
+   "result": "passed"
+  },
+  "saleschannel.sales-channel-tracking-customer.search": {
+   "result": "passed"
+  },
+  "saleschannel.sales-channel-tracking-customer.update": {
+   "result": "passed"
+  },
+  "saleschannel.sales-channel-tracking-order.aggregate": {
+   "result": "passed"
+  },
+  "saleschannel.sales-channel-tracking-order.create": {
+   "result": "passed"
+  },
+  "saleschannel.sales-channel-tracking-order.delete": {
+   "result": "passed"
+  },
+  "saleschannel.sales-channel-tracking-order.get": {
+   "result": "passed"
+  },
+  "saleschannel.sales-channel-tracking-order.getMany": {
+   "result": "passed"
+  },
+  "saleschannel.sales-channel-tracking-order.search": {
+   "result": "passed"
+  },
+  "saleschannel.sales-channel-tracking-order.update": {
+   "result": "passed"
+  },
+  "saleschannel.sales-channel-type.aggregate": {
+   "result": "passed"
+  },
+  "saleschannel.sales-channel-type.create": {
+   "result": "passed"
+  },
+  "saleschannel.sales-channel-type.delete": {
+   "result": "passed"
+  },
+  "saleschannel.sales-channel-type.get": {
+   "result": "passed"
+  },
+  "saleschannel.sales-channel-type.getMany": {
+   "result": "passed"
+  },
+  "saleschannel.sales-channel-type.search": {
+   "result": "passed"
+  },
+  "saleschannel.sales-channel-type.update": {
+   "result": "passed"
+  },
+  "saleschannel.sales-channel.aggregate": {
+   "result": "passed"
+  },
+  "saleschannel.sales-channel.assignProducts": {
+   "result": "passed"
+  },
+  "saleschannel.sales-channel.create": {
+   "result": "passed"
+  },
+  "saleschannel.sales-channel.delete": {
+   "result": "passed"
+  },
+  "saleschannel.sales-channel.get": {
+   "result": "passed"
+  },
+  "saleschannel.sales-channel.getMany": {
+   "result": "passed"
+  },
+  "saleschannel.sales-channel.listFiles": {
+   "result": "passed"
+  },
+  "saleschannel.sales-channel.previewFile": {
+   "result": "passed"
+  },
+  "saleschannel.sales-channel.readFile": {
+   "result": "passed"
+  },
+  "saleschannel.sales-channel.search": {
+   "result": "passed"
+  },
+  "saleschannel.sales-channel.update": {
+   "result": "passed"
+  },
+  "search.product-keyword-dictionary.aggregate": {
+   "result": "passed"
+  },
+  "search.product-keyword-dictionary.create": {
+   "result": "passed"
+  },
+  "search.product-keyword-dictionary.delete": {
+   "result": "refused by Shopware",
+   "answer": "HTTP 404"
+  },
+  "search.product-keyword-dictionary.get": {
+   "result": "refused by Shopware",
+   "answer": "HTTP 404"
+  },
+  "search.product-keyword-dictionary.getMany": {
+   "result": "passed"
+  },
+  "search.product-keyword-dictionary.search": {
+   "result": "passed"
+  },
+  "search.product-keyword-dictionary.update": {
+   "result": "refused by Shopware",
+   "answer": "no record with it"
+  },
+  "search.product-search-config-field.aggregate": {
+   "result": "passed"
+  },
+  "search.product-search-config-field.create": {
+   "result": "passed"
+  },
+  "search.product-search-config-field.delete": {
+   "result": "passed"
+  },
+  "search.product-search-config-field.get": {
+   "result": "passed"
+  },
+  "search.product-search-config-field.getMany": {
+   "result": "passed"
+  },
+  "search.product-search-config-field.search": {
+   "result": "passed"
+  },
+  "search.product-search-config-field.update": {
+   "result": "passed"
+  },
+  "search.product-search-config.aggregate": {
+   "result": "passed"
+  },
+  "search.product-search-config.create": {
+   "result": "passed"
+  },
+  "search.product-search-config.delete": {
+   "result": "passed"
+  },
+  "search.product-search-config.get": {
+   "result": "passed"
+  },
+  "search.product-search-config.getMany": {
+   "result": "passed"
+  },
+  "search.product-search-config.search": {
+   "result": "passed"
+  },
+  "search.product-search-config.update": {
+   "result": "passed"
+  },
+  "search.product-search-keyword.aggregate": {
+   "result": "passed"
+  },
+  "search.product-search-keyword.create": {
+   "result": "refused by Shopware",
+   "answer": "must be of type"
+  },
+  "search.product-search-keyword.delete": {
+   "result": "refused by Shopware",
+   "answer": "Inconsistent primary key"
+  },
+  "search.product-search-keyword.get": {
+   "result": "refused by Shopware",
+   "answer": "HTTP 404"
+  },
+  "search.product-search-keyword.getMany": {
+   "result": "passed"
+  },
+  "search.product-search-keyword.search": {
+   "result": "passed"
+  },
+  "search.product-search-keyword.update": {
+   "result": "refused by Shopware",
+   "answer": "must be of type"
+  },
+  "search.seo-url-template.aggregate": {
+   "result": "passed"
+  },
+  "search.seo-url-template.create": {
+   "result": "passed"
+  },
+  "search.seo-url-template.delete": {
+   "result": "passed"
+  },
+  "search.seo-url-template.get": {
+   "result": "passed"
+  },
+  "search.seo-url-template.getMany": {
+   "result": "passed"
+  },
+  "search.seo-url-template.search": {
+   "result": "passed"
+  },
+  "search.seo-url-template.update": {
+   "result": "passed"
+  },
+  "search.seo-url.aggregate": {
+   "result": "passed"
+  },
+  "search.seo-url.create": {
+   "result": "passed"
+  },
+  "search.seo-url.delete": {
+   "result": "passed"
+  },
+  "search.seo-url.get": {
+   "result": "passed"
+  },
+  "search.seo-url.getMany": {
+   "result": "passed"
+  },
+  "search.seo-url.search": {
+   "result": "passed"
+  },
+  "search.seo-url.update": {
+   "result": "passed"
+  },
+  "statemachine.state-machine-history.aggregate": {
+   "result": "passed"
+  },
+  "statemachine.state-machine-history.create": {
+   "result": "passed"
+  },
+  "statemachine.state-machine-history.delete": {
+   "result": "passed"
+  },
+  "statemachine.state-machine-history.get": {
+   "result": "passed"
+  },
+  "statemachine.state-machine-history.getMany": {
+   "result": "passed"
+  },
+  "statemachine.state-machine-history.search": {
+   "result": "passed"
+  },
+  "statemachine.state-machine-history.update": {
+   "result": "passed"
+  },
+  "statemachine.state-machine-state.aggregate": {
+   "result": "passed"
+  },
+  "statemachine.state-machine-state.create": {
+   "result": "passed"
+  },
+  "statemachine.state-machine-state.delete": {
+   "result": "passed"
+  },
+  "statemachine.state-machine-state.get": {
+   "result": "passed"
+  },
+  "statemachine.state-machine-state.getMany": {
+   "result": "passed"
+  },
+  "statemachine.state-machine-state.search": {
+   "result": "passed"
+  },
+  "statemachine.state-machine-state.update": {
+   "result": "passed"
+  },
+  "statemachine.state-machine-transition.aggregate": {
+   "result": "passed"
+  },
+  "statemachine.state-machine-transition.create": {
+   "result": "passed"
+  },
+  "statemachine.state-machine-transition.delete": {
+   "result": "passed"
+  },
+  "statemachine.state-machine-transition.get": {
+   "result": "passed"
+  },
+  "statemachine.state-machine-transition.getMany": {
+   "result": "passed"
+  },
+  "statemachine.state-machine-transition.search": {
+   "result": "passed"
+  },
+  "statemachine.state-machine-transition.update": {
+   "result": "passed"
+  },
+  "statemachine.state-machine.aggregate": {
+   "result": "passed"
+  },
+  "statemachine.state-machine.changeState": {
+   "result": "passed"
+  },
+  "statemachine.state-machine.create": {
+   "result": "passed"
+  },
+  "statemachine.state-machine.delete": {
+   "result": "passed"
+  },
+  "statemachine.state-machine.get": {
+   "result": "passed"
+  },
+  "statemachine.state-machine.getMany": {
+   "result": "passed"
+  },
+  "statemachine.state-machine.readTransitions": {
+   "result": "passed"
+  },
+  "statemachine.state-machine.search": {
+   "result": "passed"
+  },
+  "statemachine.state-machine.update": {
+   "result": "passed"
+  },
+  "sync.remove": {
+   "result": "passed"
+  },
+  "sync.syncCustom": {
+   "result": "passed"
+  },
+  "sync.upsert": {
+   "result": "passed"
+  },
+  "system.log-entry.aggregate": {
+   "result": "passed"
+  },
+  "system.log-entry.create": {
+   "result": "passed"
+  },
+  "system.log-entry.delete": {
+   "result": "passed"
+  },
+  "system.log-entry.get": {
+   "result": "passed"
+  },
+  "system.log-entry.getMany": {
+   "result": "passed"
+  },
+  "system.log-entry.search": {
+   "result": "passed"
+  },
+  "system.log-entry.update": {
+   "result": "passed"
+  },
+  "system.notification.aggregate": {
+   "result": "refused by Shopware",
+   "answer": "API access for entity"
+  },
+  "system.notification.create": {
+   "result": "passed"
+  },
+  "system.notification.delete": {
+   "result": "refused by Shopware",
+   "answer": "API access for entity"
+  },
+  "system.notification.get": {
+   "result": "refused by Shopware",
+   "answer": "API access for entity"
+  },
+  "system.notification.getMany": {
+   "result": "refused by Shopware",
+   "answer": "API access for entity"
+  },
+  "system.notification.readNotifications": {
+   "result": "passed"
+  },
+  "system.notification.search": {
+   "result": "refused by Shopware",
+   "answer": "API access for entity"
+  },
+  "system.notification.update": {
+   "result": "refused by Shopware",
+   "answer": "API access for entity"
+  },
+  "system.scheduled-task.aggregate": {
+   "result": "passed"
+  },
+  "system.scheduled-task.create": {
+   "result": "passed"
+  },
+  "system.scheduled-task.delete": {
+   "result": "passed"
+  },
+  "system.scheduled-task.get": {
+   "result": "passed"
+  },
+  "system.scheduled-task.getMany": {
+   "result": "passed"
+  },
+  "system.scheduled-task.search": {
+   "result": "passed"
+  },
+  "system.scheduled-task.update": {
+   "result": "passed"
+  },
+  "system.system-config.acceptConsent": {
+   "result": "refused by Shopware",
+   "answer": "cannot be resolved with current context"
+  },
+  "system.system-config.aggregate": {
+   "result": "passed"
+  },
+  "system.system-config.checkSettings": {
+   "result": "passed"
+  },
+  "system.system-config.create": {
+   "result": "passed"
+  },
+  "system.system-config.delete": {
+   "result": "passed"
+  },
+  "system.system-config.get": {
+   "result": "passed"
+  },
+  "system.system-config.getMany": {
+   "result": "passed"
+  },
+  "system.system-config.listConsents": {
+   "result": "refused by Shopware",
+   "answer": "cannot be resolved with current context"
+  },
+  "system.system-config.readSettings": {
+   "result": "passed"
+  },
+  "system.system-config.revokeConsent": {
+   "result": "refused by Shopware",
+   "answer": "cannot be resolved with current context"
+  },
+  "system.system-config.saveSettings": {
+   "result": "passed"
+  },
+  "system.system-config.saveSettingsBatch": {
+   "result": "passed"
+  },
+  "system.system-config.search": {
+   "result": "passed"
+  },
+  "system.system-config.settingsSchema": {
+   "result": "passed"
+  },
+  "system.system-config.settingsSchemaOld": {
+   "result": "passed"
+  },
+  "system.system-config.update": {
+   "result": "passed"
+  },
+  "tax.measurement-display-unit.aggregate": {
+   "result": "passed"
+  },
+  "tax.measurement-display-unit.create": {
+   "result": "passed"
+  },
+  "tax.measurement-display-unit.delete": {
+   "result": "passed"
+  },
+  "tax.measurement-display-unit.get": {
+   "result": "passed"
+  },
+  "tax.measurement-display-unit.getMany": {
+   "result": "passed"
+  },
+  "tax.measurement-display-unit.search": {
+   "result": "passed"
+  },
+  "tax.measurement-display-unit.update": {
+   "result": "passed"
+  },
+  "tax.measurement-system.aggregate": {
+   "result": "passed"
+  },
+  "tax.measurement-system.create": {
+   "result": "passed"
+  },
+  "tax.measurement-system.delete": {
+   "result": "passed"
+  },
+  "tax.measurement-system.get": {
+   "result": "passed"
+  },
+  "tax.measurement-system.getMany": {
+   "result": "passed"
+  },
+  "tax.measurement-system.search": {
+   "result": "passed"
+  },
+  "tax.measurement-system.update": {
+   "result": "passed"
+  },
+  "tax.tax-provider.aggregate": {
+   "result": "passed"
+  },
+  "tax.tax-provider.create": {
+   "result": "passed"
+  },
+  "tax.tax-provider.delete": {
+   "result": "passed"
+  },
+  "tax.tax-provider.get": {
+   "result": "passed"
+  },
+  "tax.tax-provider.getMany": {
+   "result": "passed"
+  },
+  "tax.tax-provider.search": {
+   "result": "passed"
+  },
+  "tax.tax-provider.update": {
+   "result": "passed"
+  },
+  "tax.tax-rule-type.aggregate": {
+   "result": "passed"
+  },
+  "tax.tax-rule-type.create": {
+   "result": "refused by Shopware",
+   "answer": "write-protected"
+  },
+  "tax.tax-rule-type.delete": {
+   "result": "refused by Shopware",
+   "answer": "HTTP 404"
+  },
+  "tax.tax-rule-type.get": {
+   "result": "passed"
+  },
+  "tax.tax-rule-type.getMany": {
+   "result": "passed"
+  },
+  "tax.tax-rule-type.search": {
+   "result": "passed"
+  },
+  "tax.tax-rule-type.update": {
+   "result": "passed"
+  },
+  "tax.tax-rule.aggregate": {
+   "result": "passed"
+  },
+  "tax.tax-rule.create": {
+   "result": "passed"
+  },
+  "tax.tax-rule.delete": {
+   "result": "passed"
+  },
+  "tax.tax-rule.get": {
+   "result": "passed"
+  },
+  "tax.tax-rule.getMany": {
+   "result": "passed"
+  },
+  "tax.tax-rule.search": {
+   "result": "passed"
+  },
+  "tax.tax-rule.update": {
+   "result": "passed"
+  },
+  "tax.tax.aggregate": {
+   "result": "passed"
+  },
+  "tax.tax.create": {
+   "result": "passed"
+  },
+  "tax.tax.delete": {
+   "result": "passed"
+  },
+  "tax.tax.get": {
+   "result": "passed"
+  },
+  "tax.tax.getMany": {
+   "result": "passed"
+  },
+  "tax.tax.search": {
+   "result": "passed"
+  },
+  "tax.tax.update": {
+   "result": "passed"
+  },
+  "theme.theme.aggregate": {
+   "result": "passed"
+  },
+  "theme.theme.assignTheme": {
+   "result": "passed"
+  },
+  "theme.theme.create": {
+   "result": "passed"
+  },
+  "theme.theme.delete": {
+   "result": "passed"
+  },
+  "theme.theme.get": {
+   "result": "passed"
+  },
+  "theme.theme.getMany": {
+   "result": "passed"
+  },
+  "theme.theme.readThemeConfig": {
+   "result": "passed"
+  },
+  "theme.theme.readThemeFields": {
+   "result": "passed"
+  },
+  "theme.theme.resetTheme": {
+   "result": "passed"
+  },
+  "theme.theme.search": {
+   "result": "passed"
+  },
+  "theme.theme.update": {
+   "result": "passed"
+  },
+  "theme.theme.updateThemeConfig": {
+   "result": "passed"
+  },
+  "upload.document.uploadDocument": {
+   "result": "passed"
+  },
+  "upload.document.uploadDocumentV2": {
+   "result": "passed"
+  },
+  "upload.media.replaceMedia": {
+   "result": "passed"
+  },
+  "upload.media.uploadMedia": {
+   "result": "passed"
+  }
+ }
+}

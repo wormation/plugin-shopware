@@ -1,0 +1,6 @@
+/target/
+/*.wasm
+/*.wormation-plugin
+__pycache__/
+/bench/.state/
+/bench/shop/
