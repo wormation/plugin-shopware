@@ -55,7 +55,7 @@ SPECIAL = {
     "product-sorting": {"key": None, "fields": [{"field": "product.name", "order": "asc", "priority": 1, "naturalSorting": 0}], "priority": 1}, "product-search-keyword": {"productId": "@product", "ranking": 1},
     "product-stream-filter": {"type": "equals", "field": "active", "value": "1"}, "product-visibility": {"productId": "@free:product", "visibility": 30}, "promotion-discount": {"scope": "cart", "type": "percentage", "value": 5, "considerAdvancedRules": False},
     "promotion-discount-prices": {"price": 5}, "promotion-setgroup": {"packagerKey": "COUNT", "sorterKey": "PRICE_ASC", "value": 1}, "rule-condition": {"type": "andContainer"},
-    "sales-channel": {"languages": "@[language]", "accessKey": None, "homeEnabled": False, "maintenance": False}, "sales-channel-file": {"fileFamily": "agentic", "fileName": "bench.txt", "enabled": False},
+    "sales-channel": {"languages": "@[language]", "currencies": "@[currency]", "accessKey": None, "homeEnabled": False, "maintenance": False}, "sales-channel-file": {"fileFamily": "agentic", "fileName": "bench.txt", "enabled": False},
     "scheduled-task": {"scheduledTaskClass": "Bench", "runInterval": 9999, "defaultRunInterval": 9999, "status": "inactive"}, "script": {"script": "{# bench #}", "hook": "bench"},
     "seo-url": {"routeName": "frontend.detail.page", "pathInfo": None, "seoPathInfo": None, "foreignKey": "@product"}, "seo-url-template": {"entityName": "product", "routeName": "frontend.detail.page"},
     "shipping-method-price": {"quantityStart": 1}, "system-config": {"configurationKey": None, "configurationValue": 1}, "tax-provider": {"identifier": "bench", "priority": 1},
@@ -82,7 +82,8 @@ class Samples:
     def first(self, entity):
         if entity not in self.known:
             self.known[entity] = self.read(entity)
-        rows = self.known[entity]
+        # The oldest one. Others may belong to a check that runs in parallel.
+        rows = sorted(self.known[entity], key=lambda row: row.get("createdAt") or "")
         return rows[0]["id"] if rows else None
 
     def value(self, entity, key, kind):

@@ -52,12 +52,18 @@ just live
   the operations Shopware rejects in this shop, with the expected answer.
 - `checks.py` covers pickers, paging, item order, memory, a shop in a subdirectory,
   error messages, renewed tokens, changed connections and network rules.
-- `examples.py` runs the example flows and writes `examples/flows.json`.
+- `examples.py` runs the example flows and writes `examples/flows.json`. Run it with
+  `BENCH_BUNDLE` after every release and commit the file. It names the version and hash
+  of the published component, which differ from a local build.
+
+A full run completes a few open orders. When none are left, add new ones:
+`ddev exec 'APP_ENV=prod php -d memory_limit=2G bin/console framework:demodata --reset-defaults --orders=30'`.
 
 The `plugin` records are skipped: Shopware loads them as code, so a sample record
 stops the shop.
 
-Set `WORMATION_VERSION` to test another release, starting with v0.70.0.
+Set `WORMATION_VERSION` to test another release, starting with v0.70.0. Set
+`BENCH_BUNDLE` to a downloaded `.wormation-plugin` file to test it unchanged.
 
 `fixtures/manifest.toml` is for tests only. Its connection takes an access token
 instead of the integration keys. Use it with `BENCH_MANIFEST=dev` and an

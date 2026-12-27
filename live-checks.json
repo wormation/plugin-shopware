@@ -1,9 +1,10 @@
 {
  "shopware": "6.7.17.1",
  "wormation": "v0.70.0",
+ "bundle": "b6db8472dbe4f1952f2778d2a02b54b170818433631d19586c0b876be74350e0",
  "counts": {
-  "passed": 1046,
-  "refused by Shopware": 59
+  "refused by Shopware": 59,
+  "passed": 1046
  },
  "checks": {
   "access.acl-role.aggregate": {

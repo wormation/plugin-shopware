@@ -8,6 +8,7 @@ Needs Docker, openssl and a Wormation checkout for its API definition
 (WORMATION_CHECKOUT, default ../../wormation from this repository).
 """
 
+import base64
 import contextlib
 import functools
 import hashlib
@@ -35,6 +36,8 @@ SUBNET = os.environ.get("BENCH_SUBNET", "172.30.78.0/24")
 SHOP = os.environ.get("SHOP_URL", "http://plugin-shopware-bench.ddev.site/api")
 # "release" tests manifest.toml, "dev" the token connection of fixtures/manifest.toml.
 RELEASE = os.environ.get("BENCH_MANIFEST", "release") == "release"
+# A released .wormation-plugin file to install unchanged instead of plugin.wasm.
+BUNDLE = os.environ.get("BENCH_BUNDLE")
 EMAIL = "bench@example.test"
 token = ""
 
@@ -388,16 +391,23 @@ def shop(method, path, body=None, access=None):
         return error.code, error.read().decode()
 
 
+def bundle_hash():
+    """SHA-256 of the released file under test, if any."""
+    return hashlib.sha256(Path(BUNDLE).read_bytes()).hexdigest() if BUNDLE else None
+
+
 def install(lookups=True, version=None):
     """Pack plugin.wasm with the tested manifest, and activate it.
 
-    Each build gets its own version, unless one is given.
+    Each build gets its own version, unless one is given. BENCH_BUNDLE is
+    installed as it is.
     """
     server = os.environ.get("WORMATION_SERVER", HERE / "wormation-server")
     folder = HERE.parent if RELEASE else HERE.parent / "fixtures"
     text = (folder / "manifest.toml").read_text()
-    code = (HERE.parent / "plugin.wasm").read_bytes()
-    version = version or f"0.0.0-dev.{zlib.crc32(code + text.encode())}"
+    package = json.loads(Path(BUNDLE).read_text()) if BUNDLE else None
+    code = base64.b64decode(package["component"]) if package else (HERE.parent / "plugin.wasm").read_bytes()
+    version = package["manifest"]["version"] if package else version or f"0.0.0-dev.{zlib.crc32(code + text.encode())}"
     plugins = [p for p in call("PluginService/ListPlugins").get("plugins", []) if p["package"] == "shopware"]
     for plugin in plugins:
         if plugin["version"] == version and plugin["digest"] != hashlib.sha256(code).hexdigest():
@@ -406,16 +416,17 @@ def install(lookups=True, version=None):
             return wait(lambda: activate(plugin, lookups))
     if len(plugins) >= 16:
         sys.exit("Wormation keeps up to 16 versions. Run `bench.py down` and `bench.py up`.")
-    text = re.sub(r'^version = ".*"', f'version = "{version}"', text, count=1, flags=re.M)
-    manifest = folder / ".bench.toml"
-    bundle = STATE / "dev.wormation-plugin"
-    bundle.unlink(missing_ok=True)
-    manifest.write_text(text)
-    try:
-        sh(server, "plugin", "pack", "--manifest", manifest, "--component", HERE.parent / "plugin.wasm", "--output", bundle)
-    finally:
-        manifest.unlink()
-    package = json.loads(bundle.read_text())
+    if not package:
+        text = re.sub(r'^version = ".*"', f'version = "{version}"', text, count=1, flags=re.M)
+        manifest = folder / ".bench.toml"
+        bundle = STATE / "dev.wormation-plugin"
+        bundle.unlink(missing_ok=True)
+        manifest.write_text(text)
+        try:
+            sh(server, "plugin", "pack", "--manifest", manifest, "--component", HERE.parent / "plugin.wasm", "--output", bundle)
+        finally:
+            manifest.unlink()
+        package = json.loads(bundle.read_text())
     plugin = call(
         "PluginService/UploadPlugin",
         manifestJson=json.dumps(package["manifest"]),

@@ -138,7 +138,7 @@ def main():
     print(counts, f"{time.monotonic() - started:.0f} s")
     if not sys.argv[1:]:
         shop = bench.shop("GET", "/_info/version")[1]["version"]
-        report = {"shopware": shop, "wormation": bench.VERSION, "counts": counts, "checks": dict(sorted(live.results.items()))}
+        report = {"shopware": shop, "wormation": bench.VERSION, "bundle": bench.bundle_hash(), "counts": counts, "checks": dict(sorted(live.results.items()))}
         (ROOT / "live-checks.json").write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n")
     sys.exit(bool(counts.get("FAILED")))
 

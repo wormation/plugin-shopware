@@ -103,6 +103,8 @@ from an earlier step. The email fields **HTML content**, **Plain text content** 
 
 [`examples/flows.json`](examples/flows.json) contains four flows. Steps that write
 are turned off. Import the file, choose your connection and check the steps first.
+The file needs plugin version 1.0.0. Use this copy, because the one in the `v1.0.0`
+tag belongs to a release candidate and cannot be imported.
 
 | Flow | Steps |
 |---|---|
@@ -128,7 +130,10 @@ Shopware also limits **Search with JSON** to 500 records per page.
 
 | Message | Solution |
 |---|---|
-| `HTTP 401 … Check the access key and secret` | Create a new secret in the integration and enter it in the connection |
+| `the service rejected the sign-in (401)` | Check the access key ID. Create a new secret in the integration and enter it in the connection |
+| `the service rejected the sign-in (400)` or `invalid token response` | Check the API base URL. It usually ends in `/api` |
+| `rejected the token request (429)` | Shopware limits sign-ins. Wait a minute, then run the step again |
+| `rejected the token request (503)` | The shop is down or in maintenance mode. Try again later |
 | `HTTP 403 … missing permissions product:read` | Add the named permission to the role of the integration |
 | `HTTP 403 … Shopware does not offer this through its API` | Shopware blocks this record type for every integration |
 | `Integrations cannot do this. It needs a signed-in Shopware user` | Do this step in the Shopware administration |

@@ -4,7 +4,7 @@
    "credentials": [
     {
      "name": "Shopware",
-     "type": "plugin:076e9ed27db83ad92c6c6508b640362d01c8e7b93522389a74f6f8a82f8a98af"
+     "type": "plugin:e5e3dbc4384364cc88c28a8cac0671c2b178a1fb901971969b465beeda7f5383"
     }
    ],
    "definition": {
@@ -41,11 +41,11 @@
        "x": 370.0,
        "y": 200.0
       },
-      "type": "tenantpkg.shopware.shopware.order@1.0.0-rc.1:6302532b431c5cdc0678ac1d9f2e6b3099d100669d00f5584b749fda502a6274"
+      "type": "tenantpkg.shopware.shopware.order@1.0.0:a2ed4eb8d1c787916db8005b3e26a114da329d1925dd48cedb73e2b699becf77"
      }
     ]
    },
-   "key": "c00c93f5-7254-414c-adfc-7b5ed1597e14",
+   "key": "2f8669ee-3d3d-4cad-a4c8-37b1288ab806",
    "name": "Shopware · New orders",
    "settings": {
     "timezone": "tenant"
@@ -55,7 +55,7 @@
    "credentials": [
     {
      "name": "Shopware",
-     "type": "plugin:076e9ed27db83ad92c6c6508b640362d01c8e7b93522389a74f6f8a82f8a98af"
+     "type": "plugin:e5e3dbc4384364cc88c28a8cac0671c2b178a1fb901971969b465beeda7f5383"
     }
    ],
    "definition": {
@@ -93,11 +93,11 @@
        "x": 370.0,
        "y": 200.0
       },
-      "type": "tenantpkg.shopware.shopware.product@1.0.0-rc.1:6302532b431c5cdc0678ac1d9f2e6b3099d100669d00f5584b749fda502a6274"
+      "type": "tenantpkg.shopware.shopware.product@1.0.0:a2ed4eb8d1c787916db8005b3e26a114da329d1925dd48cedb73e2b699becf77"
      }
     ]
    },
-   "key": "494f4cd6-2957-4897-a3dd-947ff0e05a24",
+   "key": "dc06da88-cdb6-4242-8f3b-7708b334aafb",
    "name": "Shopware · Products low on stock",
    "settings": {
     "timezone": "tenant"
@@ -107,7 +107,7 @@
    "credentials": [
     {
      "name": "Shopware",
-     "type": "plugin:076e9ed27db83ad92c6c6508b640362d01c8e7b93522389a74f6f8a82f8a98af"
+     "type": "plugin:e5e3dbc4384364cc88c28a8cac0671c2b178a1fb901971969b465beeda7f5383"
     }
    ],
    "definition": {
@@ -143,11 +143,11 @@
        "x": 370.0,
        "y": 200.0
       },
-      "type": "tenantpkg.shopware.shopware.product@1.0.0-rc.1:6302532b431c5cdc0678ac1d9f2e6b3099d100669d00f5584b749fda502a6274"
+      "type": "tenantpkg.shopware.shopware.product@1.0.0:a2ed4eb8d1c787916db8005b3e26a114da329d1925dd48cedb73e2b699becf77"
      }
     ]
    },
-   "key": "fbc916f9-359c-44c6-8faf-d45165d1af67",
+   "key": "4b8be8f5-2210-4dc5-b1a4-42338e82ea24",
    "name": "Shopware · Update stock",
    "settings": {
     "timezone": "tenant"
@@ -157,7 +157,7 @@
    "credentials": [
     {
      "name": "Shopware",
-     "type": "plugin:076e9ed27db83ad92c6c6508b640362d01c8e7b93522389a74f6f8a82f8a98af"
+     "type": "plugin:e5e3dbc4384364cc88c28a8cac0671c2b178a1fb901971969b465beeda7f5383"
     }
    ],
    "definition": {
@@ -198,7 +198,7 @@
        "x": 370.0,
        "y": 200.0
       },
-      "type": "tenantpkg.shopware.shopware.order@1.0.0-rc.1:6302532b431c5cdc0678ac1d9f2e6b3099d100669d00f5584b749fda502a6274"
+      "type": "tenantpkg.shopware.shopware.order@1.0.0:a2ed4eb8d1c787916db8005b3e26a114da329d1925dd48cedb73e2b699becf77"
      },
      {
       "config": {
@@ -216,11 +216,11 @@
        "x": 640.0,
        "y": 200.0
       },
-      "type": "tenantpkg.shopware.shopware.delivery@1.0.0-rc.1:6302532b431c5cdc0678ac1d9f2e6b3099d100669d00f5584b749fda502a6274"
+      "type": "tenantpkg.shopware.shopware.delivery@1.0.0:a2ed4eb8d1c787916db8005b3e26a114da329d1925dd48cedb73e2b699becf77"
      }
     ]
    },
-   "key": "a06107c2-1862-42f1-ae5a-23996e800474",
+   "key": "90d550a0-5855-4e1c-ac93-2a62df6fccf3",
    "name": "Shopware · Ship paid orders",
    "settings": {
     "timezone": "tenant"
