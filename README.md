@@ -8,12 +8,8 @@ the API offers. No code needed.
 - **1,104 of 1,115 documented endpoints**. [All operations](OPERATIONS.md), including
   the 11 exceptions and their reasons
 - **Pickers** for products, orders, tax rates, languages, statuses and other records
-- Tested with Shopware 6.7.17.1 and Wormation 0.68.0. [Check results](live-checks.json)
-
-> **Status: release candidate.** Wormation 0.68.0 cannot fetch a Shopware access
-> token from the address of your own shop yet. The release needs a Wormation
-> version with this feature (`token_path`). Until then, use the
-> [development package](bench/README.md) with a token you create yourself.
+- Needs Wormation 0.70.0 or later on the server and all workers
+- Tested with Shopware 6.7.17.1 and Wormation 0.70.0. [Check results](live-checks.json)
 
 ![Flow that finds paid orders and marks them as shipped](docs/images/ship-orders-light.png)
 

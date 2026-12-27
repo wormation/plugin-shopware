@@ -405,7 +405,7 @@ def manifest(nodes, development):
         auth = 'auth = { kind = "bearer", token = "token" }'
         head += "For tests only. Never publish this package.\n"
     else:
-        head += "Needs a Wormation release that supports token_path.\n"
+        head += "Needs Wormation 0.70.0 or later.\n"
     icon = "../icons/shopware.svg" if development else "icons/shopware.svg"
     lines = [head, 'id = "shopware"', f'version = "{VERSION}"', f"kinds = {json.dumps(kinds)}", "hosts = []", "hosts_from_credentials = true",
         'icon = "plugin:shopware"', 'protocol = "0.3.0"', ""]

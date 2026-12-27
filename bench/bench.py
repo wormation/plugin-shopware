@@ -27,14 +27,14 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 STATE = HERE / ".state"
 CORE = Path(os.environ.get("WORMATION_CHECKOUT", HERE.parents[2] / "wormation"))
-VERSION = os.environ.get("WORMATION_VERSION", "v0.68.0")
+VERSION = os.environ.get("WORMATION_VERSION", "v0.70.0")
 URL = "http://127.0.0.1:" + os.environ.get("BENCH_UI_PORT", "18494")
 TLS_PORT = os.environ.get("BENCH_TLS_PORT", "18453")
 SUBNET = os.environ.get("BENCH_SUBNET", "172.30.78.0/24")
 # Direct access for preparing records. ddev exposes this port on localhost only.
 SHOP = os.environ.get("SHOP_URL", "http://plugin-shopware-bench.ddev.site/api")
 # "release" tests manifest.toml, "dev" the token connection of fixtures/manifest.toml.
-RELEASE = os.environ.get("BENCH_MANIFEST", "dev") == "release"
+RELEASE = os.environ.get("BENCH_MANIFEST", "release") == "release"
 EMAIL = "bench@example.test"
 token = ""
 

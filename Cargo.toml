@@ -1,6 +1,6 @@
 [package]
 name = "plugin-shopware"
-version = "1.0.0-rc.1"
+version = "1.0.0"
 edition = "2024"
 license = "MIT"
 publish = false
@@ -13,7 +13,7 @@ crate-type = ["cdylib"]
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["raw_value"] }
 url = "2"
-wormation-plugin-sdk = { version = "=0.8.0", features = ["guest-v3", "forms"] }
+wormation-plugin-sdk = { version = "=0.9.0", features = ["guest-v3", "forms"] }
 
 [profile.release]
 opt-level = "s"
