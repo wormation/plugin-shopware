@@ -1,9 +1,9 @@
 {
  "shopware": "6.7.17.1",
- "wormation": "local-456",
+ "wormation": "v0.70.0",
  "counts": {
-  "refused by Shopware": 59,
-  "passed": 1046
+  "passed": 1046,
+  "refused by Shopware": 59
  },
  "checks": {
   "access.acl-role.aggregate": {
