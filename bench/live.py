@@ -26,17 +26,16 @@ REFUSED = json.loads((ROOT / "bench/refused.json").read_text())
 
 class Live:
     def __init__(self):
-        self.access = bench.shop_token()
         self.plugin = bench.install()
-        self.credential = bench.credential(self.plugin, "Shopware", "Bench shop", origin="https://shop.bench.test/api", token=self.access)
+        self.credential = bench.credential(self.plugin, "Shopware", "Bench shop", origin="https://shop.bench.test/api", **bench.sign_in())
         # A language without search settings, for the search setting check.
-        bench.shop("POST", "/_action/translation/install", {"locales": ["fr-FR"]}, self.access)
+        bench.shop("POST", "/_action/translation/install", {"locales": ["fr-FR"]})
         self.samples = records.Samples(self.read)
         self.results = {}
         self.only = sys.argv[1:]
 
     def read(self, entity, limit=300):
-        status, answer = bench.shop("GET", f"/{entity}?limit={limit}&sort=id", access=self.access)
+        status, answer = bench.shop("GET", f"/{entity}?limit={limit}&sort=id")
         return answer["data"] if status == 200 else []
 
     def kind(self, name):
@@ -103,7 +102,7 @@ class Live:
             target = rows[0]["id"] if rows else record
         self.check(kind, resource, "get", {"recordId": target}, verify=lambda items: items[0]["id"] == target)
         # Write a value the record already has, so nothing in the shop changes.
-        status, answer = bench.shop("GET", f"/{resource}/{target}", access=self.access)
+        status, answer = bench.shop("GET", f"/{resource}/{target}")
         now = answer["data"] if status == 200 else {}
         key = next((k for k in [*payload, *[g[0] for g in spec.get("g", [])]] if isinstance(now.get(k), (str, int, float)) and not k.endswith("Id")), None)
         self.check(kind, resource, "update", {"recordId": target, extra: json.dumps({key: now[key]} if key else {"id": target})})
@@ -113,7 +112,7 @@ class Live:
         self.check(kind, resource, "delete", {"recordId": record, "confirm_delete": "delete"})
         # Never leave a record behind that a refused delete kept.
         if created is not None:
-            bench.shop("DELETE", f"/{resource}/{record}", access=self.access)
+            bench.shop("DELETE", f"/{resource}/{record}")
 
 
 def main():

@@ -5,6 +5,7 @@
   python3 bench/checks.py NAME ... only these checks
 """
 
+import concurrent.futures
 import json
 import os
 import secrets
@@ -39,12 +40,11 @@ def look(**request):
 
 class Checks:
     def __init__(self):
-        self.access = bench.shop_token()
         self.plugin = bench.install()
         self.credential = self.connect("https://shop.bench.test/api")
 
-    def connect(self, url, token=None, plugin=None):
-        return bench.credential(plugin or self.plugin, "Shopware", url[8:40], origin=url, token=token or self.access)
+    def connect(self, url, pair=None, plugin=None):
+        return bench.credential(plugin or self.plugin, "Shopware", url[8:40], origin=url, **bench.sign_in(pair))
 
     def kind(self, name):
         return bench.node(self.plugin, "shopware." + name)
@@ -53,7 +53,7 @@ class Checks:
         return bench.run(self.kind(kind), {"credential": credential or self.credential, **config}, items, limit)
 
     def shop(self, method, path, body=None):
-        return bench.shop(method, path, body, self.access)
+        return bench.shop(method, path, body)
 
     # Pickers
 
@@ -221,16 +221,14 @@ class Checks:
         return items[0]["version"]
 
     def limited(self, privileges):
-        """Create an integration with these permissions only. Returns its ID, its role and a token."""
+        """Create an integration with these permissions only. Returns its ID, its role and its keys."""
         role, integration = uuid.uuid4().hex, uuid.uuid4().hex
         key, secret = "SWIA" + secrets.token_hex(11).upper(), secrets.token_hex(24)
         body = {"id": integration, "label": "bench-limited", "accessKey": key, "secretAccessKey": secret, "admin": False,
             "aclRoles": [{"id": role, "name": "bench limited", "privileges": privileges}]}
         status, answer = self.shop("POST", "/integration", body)
         require(status == 204, answer)
-        form = urllib.parse.urlencode({"grant_type": "client_credentials", "client_id": key, "client_secret": secret}).encode()
-        with urllib.request.urlopen(bench.SHOP + "/oauth/token", form) as reply:
-            return integration, role, json.load(reply)["access_token"]
+        return integration, role, (key, secret)
 
     def permissions(self):
         """The permissions in the README are enough for their tasks."""
@@ -249,12 +247,12 @@ class Checks:
         problems = []
         for task, names in rows:
             config = tasks[task.strip()]
-            integration, role, token = self.limited([n.strip(" `") for n in names.split(",")])
+            integration, role, pair = self.limited([n.strip(" `") for n in names.split(",")])
             try:
                 if config:
-                    status, _, error = self.run(config["resource"], self.connect("https://shop.bench.test/api", token), **config)
+                    status, _, error = self.run(config["resource"], self.connect("https://shop.bench.test/api", pair), **config)
                 else:
-                    status, answer = bench.shop("GET", "/language?limit=1", access=token)
+                    status, answer = bench.shop("GET", "/language?limit=1", access=bench.shop_token(pair))
                     status, error = ("succeeded", "") if status == 200 else ("failed", answer)
                 if status != "succeeded":
                     problems.append(f"{task.strip()}: {error[-200:]}")
@@ -265,17 +263,103 @@ class Checks:
         require(not problems, "\n".join(problems))
         return f"{len(rows)} tasks"
 
+    def wrong(self):
+        fields = {"client_id": bench.keys()[0], "client_secret": "wrong"} if bench.RELEASE else {"token": "wrong"}
+        return bench.credential(self.plugin, "Shopware", "Wrong secret", origin="https://shop.bench.test/api", **fields)
+
+    # Sign-in with the release manifest
+
+    def tests(self):
+        """Test connection signs in before and after saving, and names a wrong secret."""
+        kind = self.plugin["credentialRequests"][0]["id"]
+        key, secret = bench.keys()
+
+        def draft(value):
+            fields = {"origin": "https://sub.bench.test/shop/api", "client_id": key, "client_secret": value}
+            job = bench.call("CredentialService/TestDraftCredential", type=kind, fields=fields)["jobId"]
+            return bench.call("CredentialService/WatchCredentialJob", jobId=job)
+
+        good, bad, saved = draft(secret), draft("wrong"), bench.test_credential(self.connect("https://shop.bench.test/api"))
+        require("SUCCEEDED" in str(good).upper() and "SUCCEEDED" in str(saved).upper(), f"{good} {saved}")
+        require("rejected the sign-in (401)" in str(bad) and "wrong" not in str(bad), str(bad))
+        return "unsaved and saved"
+
+    def renewal(self):
+        """Tokens of 40 seconds: a run longer than that keeps working, and parallel steps too."""
+        credential = self.connect("https://shop.bench.test/api")
+        read = (self.kind("info"), {"credential": credential, "resource": "shop", "operation": "version"})
+        wait = ("core.wait", {"amount": 45, "unit": "seconds"})
+        before = bench.token_requests()
+        status, _, error = bench.chain([read, wait, read], "Token renewal")
+        require(status == "succeeded", error)
+        used = bench.token_requests() - before
+        require(used == 2, f"{used} token requests, expected 2")
+        fresh = self.connect("https://shop.bench.test/api")
+        with concurrent.futures.ThreadPoolExecutor(6) as pool:
+            runs = [pool.submit(self.run, "info", fresh, resource="shop", operation="version") for _ in range(6)]
+            for run in runs:
+                status, _, error = run.result()
+                require(status == "succeeded", error)
+        return "run of 45 s with two sign-ins, 6 parallel runs"
+
+    def changed(self):
+        """A changed address or key needs the secret again. Afterwards the new sign-in is used."""
+        key, secret = bench.keys()
+        credential = self.connect("https://shop.bench.test/api")
+        read = dict(resource="shop", operation="version")
+        require(self.run("info", credential, **read)[0] == "succeeded", "the connection does not work")
+
+        def update(**fields):
+            saved = next(c for c in bench.call("CredentialService/ListCredentials")["credentials"] if c["id"] == credential)
+            return bench.call("CredentialService/UpdateCredential", id=credential, expectedUpdatedAt=saved["updatedAt"], fields=fields)
+
+        for fields in ({"origin": "https://sub.bench.test/shop/api"}, {"origin": "https://shop.bench.test/other/api"}, {"client_id": "SWIAOTHER"}):
+            try:
+                update(**fields)
+            except RuntimeError as error:
+                require("re-enter" in str(error), str(error)[-300:])
+            else:
+                raise AssertionError(f"accepted without the secret: {list(fields)}")
+        before = bench.token_requests()
+        update(origin="https://sub.bench.test/shop/api", client_secret=secret)
+        status, _, error = self.run("info", credential, **read)
+        require(status == "succeeded", error)
+        require(bench.token_requests() == before + 1, "the old token was kept")
+        update(client_secret="wrong")
+        status, _, error = self.run("info", credential, **read)
+        require(status == "failed" and "check the client ID" in error, "the old token was kept: " + error)
+        require(secret not in error and key not in error, "the error contains a key")
+        return "3 refused, 2 accepted with a new sign-in"
+
+    def network(self):
+        """The secret goes only to allowed addresses and never follows a redirect."""
+        redirect = self.connect("https://moved.bench.test/api")
+        status, _, error = self.run("info", redirect, resource="shop", operation="version")
+        require(status == "failed" and "Service URL (307)" in error, error)
+        require(not bench.requests("caught.bench.test"), "the redirect target received a request")
+        before = bench.token_requests()
+        with bench.no_network():
+            status, _, error = self.run("info", self.connect("https://shop.bench.test/api"), resource="shop", operation="version")
+        require(status == "failed" and "Network access blocked" in error, error)
+        require(bench.token_requests() == before, "a blocked address received a request")
+        return "redirect and blocked address"
+
     def errors(self):
         """Every connection problem names its solution."""
         integration, role, limited = self.limited(["tag:read", "language:read"])
         cases = [
-            ("wrong token", self.connect("https://shop.bench.test/api", "wrong"), "access key"),
+            ("wrong secret", self.wrong(), "check the client ID" if bench.RELEASE else "access key"),
             ("missing permission", self.connect("https://shop.bench.test/api", limited), "missing permissions product:read"),
             ("base URL without /api", self.connect("https://shop.bench.test"), "/api"),
             ("web page", self.connect("https://page.bench.test/api"), "API base URL"),
             ("too many requests", self.connect("https://limit.bench.test/api"), "Shopware limits requests"),
             ("maintenance", self.connect("https://down.bench.test/api"), "HTTP 503"),
         ]
+        if bench.RELEASE:
+            # The sign-in comes first and already fails for these.
+            signed = {"base URL without /api": "Service URL", "web page": "invalid token response",
+                "too many requests": "token request (429)", "maintenance": "token request (503)"}
+            cases = [(name, credential, signed.get(name, expected)) for name, credential, expected in cases]
         try:
             for name, credential, expected in cases:
                 status, _, error = self.run("product", credential, resource="product", operation="getMany")
@@ -292,6 +376,8 @@ class Checks:
 def main():
     checks = Checks()
     names = sys.argv[1:] or ["pickers", "picker_search", "picker_narrow", "picker_denied", "filters", "paging", "batch", "memory", "subdirectory", "permissions", "errors"]
+    if bench.RELEASE and not sys.argv[1:]:
+        names += ["tests", "renewal", "changed", "network"]
     failed = 0
     for name in names:
         check = getattr(checks, name)

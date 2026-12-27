@@ -4,7 +4,7 @@
    "credentials": [
     {
      "name": "Shopware",
-     "type": "plugin:c33fa7eea794082177c41cb3994ac88c9cf292ae42e40af79b385bb4d940e87e"
+     "type": "plugin:076e9ed27db83ad92c6c6508b640362d01c8e7b93522389a74f6f8a82f8a98af"
     }
    ],
    "definition": {
@@ -45,7 +45,7 @@
      }
     ]
    },
-   "key": "11fa5352-4cf7-4edd-9ead-d753e3a91a02",
+   "key": "c00c93f5-7254-414c-adfc-7b5ed1597e14",
    "name": "Shopware · New orders",
    "settings": {
     "timezone": "tenant"
@@ -55,7 +55,7 @@
    "credentials": [
     {
      "name": "Shopware",
-     "type": "plugin:c33fa7eea794082177c41cb3994ac88c9cf292ae42e40af79b385bb4d940e87e"
+     "type": "plugin:076e9ed27db83ad92c6c6508b640362d01c8e7b93522389a74f6f8a82f8a98af"
     }
    ],
    "definition": {
@@ -97,7 +97,7 @@
      }
     ]
    },
-   "key": "7235b5ce-e3f1-437e-bcbf-36fd7712b038",
+   "key": "494f4cd6-2957-4897-a3dd-947ff0e05a24",
    "name": "Shopware · Products low on stock",
    "settings": {
     "timezone": "tenant"
@@ -107,7 +107,7 @@
    "credentials": [
     {
      "name": "Shopware",
-     "type": "plugin:c33fa7eea794082177c41cb3994ac88c9cf292ae42e40af79b385bb4d940e87e"
+     "type": "plugin:076e9ed27db83ad92c6c6508b640362d01c8e7b93522389a74f6f8a82f8a98af"
     }
    ],
    "definition": {
@@ -147,7 +147,7 @@
      }
     ]
    },
-   "key": "961d8c10-677a-4caa-8bea-9ea0358c1a9c",
+   "key": "fbc916f9-359c-44c6-8faf-d45165d1af67",
    "name": "Shopware · Update stock",
    "settings": {
     "timezone": "tenant"
@@ -157,7 +157,7 @@
    "credentials": [
     {
      "name": "Shopware",
-     "type": "plugin:c33fa7eea794082177c41cb3994ac88c9cf292ae42e40af79b385bb4d940e87e"
+     "type": "plugin:076e9ed27db83ad92c6c6508b640362d01c8e7b93522389a74f6f8a82f8a98af"
     }
    ],
    "definition": {
@@ -220,7 +220,7 @@
      }
     ]
    },
-   "key": "421ef2e7-0181-4956-ad74-a5259dcbc485",
+   "key": "a06107c2-1862-42f1-ae5a-23996e800474",
    "name": "Shopware · Ship paid orders",
    "settings": {
     "timezone": "tenant"

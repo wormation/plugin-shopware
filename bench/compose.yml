@@ -47,7 +47,7 @@ services:
     volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro", "./.state/tls:/bench:ro"]
     networks:
       default:
-        aliases: [shop.bench.test, sub.bench.test, limit.bench.test, down.bench.test, page.bench.test]
+        aliases: [shop.bench.test, sub.bench.test, limit.bench.test, down.bench.test, page.bench.test, moved.bench.test, caught.bench.test]
       ddev:
 
 networks:

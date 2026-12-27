@@ -36,9 +36,8 @@ def execute(flow, items=None):
 
 def main():
     version = re.search(r'^version = "(.*)"', (records.ROOT / "manifest.toml").read_text(), re.M)[1]
-    access = bench.shop_token()
     plugin = bench.install(version=version)
-    credential = bench.credential(plugin, "Shopware", "Shopware", origin="https://shop.bench.test/api", token=access)
+    credential = bench.credential(plugin, "Shopware", "Shopware", origin="https://shop.bench.test/api", **bench.sign_in())
     flows = [
         flow(plugin, credential, "Shopware · New orders", [
             ("List open orders, newest first", "shopware.order", {"resource": "order", "operation": "getMany", "orderStatus": "open", "sort": "-orderDateTime", "associations": "orderCustomer, lineItems", "limit": "25"}),
@@ -54,12 +53,12 @@ def main():
             ("Mark as shipped", "shopware.delivery", {"resource": "order-delivery", "operation": "changeDeliveryStatus", "recordId": "{{ $json.deliveries[0].id }}", "transition": "ship", "sendMail": "false"}),
         ]),
     ]
-    products = bench.shop("GET", "/product?limit=2&sort=id", access=access)[1]["data"]
+    products = bench.shop("GET", "/product?limit=2&sort=id")[1]["data"]
     # One product below the limit, and one paid order that is not shipped yet.
-    bench.shop("PATCH", "/product/" + products[1]["id"], {"stock": 4, "active": True}, access)
+    bench.shop("PATCH", "/product/" + products[1]["id"], {"stock": 4, "active": True})
     path = "/order?limit=1&filter[0][type]=equals&filter[0][field]=deliveries.stateMachineState.technicalName&filter[0][value]=open&associations[transactions][]="
-    order = bench.shop("GET", path, access=access)[1]["data"][0]
-    bench.shop("POST", f"/_action/order_transaction/{order['transactions'][0]['id']}/state/paid", {}, access)
+    order = bench.shop("GET", path)[1]["data"][0]
+    bench.shop("POST", f"/_action/order_transaction/{order['transactions'][0]['id']}/state/paid", {})
 
     execute(flows[0])
     execute(flows[1])
@@ -79,8 +78,8 @@ def main():
     for other in exported[1:]:
         bundle["flows"] += other["flows"]
     text = json.dumps(bundle, indent=1, ensure_ascii=False) + "\n"
-    if access in text:
-        raise SystemExit("the export contains a token")
+    if any(value in text for value in bench.keys()):
+        raise SystemExit("the export contains a secret")
     (records.ROOT / "examples/flows.json").write_text(text)
 
 

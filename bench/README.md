@@ -59,3 +59,17 @@ stops the shop.
 
 `fixtures/manifest.toml` is for tests only. Its connection takes an access token
 instead of the integration keys. Never publish it.
+
+## 3. Test the release manifest
+
+This needs a Wormation version with `token_path`. Set its version and checkout
+for every command, including `just bench-up`:
+
+```sh
+export BENCH_MANIFEST=release WORMATION_VERSION=… WORMATION_CHECKOUT=…
+```
+
+The connections then sign in with the integration keys. `checks.py` also tests
+renewed tokens, changed connections and network rules. Set `access_token_ttl` to
+`PT40S` in the shop first and clear its cache. The renewal check needs tokens
+that expire during a run.

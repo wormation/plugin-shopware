@@ -8,6 +8,8 @@ Needs Docker, openssl and a Wormation checkout for its API definition
 (WORMATION_CHECKOUT, default ../../wormation from this repository).
 """
 
+import contextlib
+import functools
 import hashlib
 import json
 import os
@@ -31,6 +33,8 @@ TLS_PORT = os.environ.get("BENCH_TLS_PORT", "18453")
 SUBNET = os.environ.get("BENCH_SUBNET", "172.30.78.0/24")
 # Direct access for preparing records. ddev exposes this port on localhost only.
 SHOP = os.environ.get("SHOP_URL", "http://plugin-shopware-bench.ddev.site/api")
+# "release" tests manifest.toml, "dev" the token connection of fixtures/manifest.toml.
+RELEASE = os.environ.get("BENCH_MANIFEST", "dev") == "release"
 EMAIL = "bench@example.test"
 token = ""
 
@@ -197,19 +201,16 @@ def up():
     prepare()
     base = ["admin-ui", "postgres", "server", "worker", "proxy"]
     compose("up", "-d", "--wait", "--wait-timeout", "400", *base)
-    tenant = call("AuthService/GetCurrentUser")["user"]["tenantId"]
-    if not any(
-        r.get("cidr") == SUBNET
-        for r in call("SystemService/ListPluginNetworkRules", tenantId=tenant).get(
-            "rules", []
-        )
-    ):
-        call(
-            "SystemService/SavePluginNetworkRule",
-            tenantId=tenant,
-            rule={"enabled": True, "cidr": SUBNET, "description": "Plugin bench"},
-        )
+    network(True)
     print(f"{URL}  {EMAIL}  password in {STATE / 'env'}")
+
+
+def network(enabled):
+    """Allow or block the private addresses of the bench for the plugins of the tenant."""
+    tenant = call("AuthService/GetCurrentUser")["user"]["tenantId"]
+    rules = call("SystemService/ListPluginNetworkRules", tenantId=tenant).get("rules", [])
+    rule = next((r for r in rules if r["cidr"] == SUBNET), {"cidr": SUBNET, "description": "Plugin bench"})
+    call("SystemService/SavePluginNetworkRule", tenantId=tenant, rule={**rule, "enabled": enabled})
 
 
 def wait(check, seconds=120):
@@ -316,15 +317,57 @@ def execute(flow, items=None, limit=500, step="step"):
     return "succeeded", rows, ""
 
 
-def shop_token():
-    """A token for the development manifest, from the integration of the ddev shop."""
+def keys():
+    """Access key ID and secret access key of the integration of the ddev shop."""
     text = (STATE / "integration").read_text()
-    keys = dict(l.strip().split("=", 1) for l in text.splitlines() if l.startswith("SHOPWARE_"))
-    form = {
-        "grant_type": "client_credentials",
-        "client_id": keys["SHOPWARE_ACCESS_KEY_ID"],
-        "client_secret": keys["SHOPWARE_SECRET_ACCESS_KEY"],
-    }
+    found = dict(l.strip().split("=", 1) for l in text.splitlines() if l.startswith("SHOPWARE_"))
+    return found["SHOPWARE_ACCESS_KEY_ID"], found["SHOPWARE_SECRET_ACCESS_KEY"]
+
+
+def sign_in(pair=None):
+    """The connection fields for an integration, as the tested manifest declares them."""
+    if not RELEASE:
+        return {"token": shop_token(pair)}
+    key, secret = pair or keys()
+    return {"client_id": key, "client_secret": secret}
+
+
+def requests(host, path=""):
+    """The logged requests to a host of the proxy."""
+    rows = []
+    for line in compose("logs", "--no-log-prefix", "proxy").splitlines():
+        if '"request"' in line:
+            request = json.loads(line)["request"]
+            if request["host"] == host and request["uri"].endswith(path):
+                rows.append(request)
+    return rows
+
+
+def token_requests():
+    """How often Wormation signed in to the shop."""
+    return sum(len(requests(host, "/oauth/token")) for host in ("shop.bench.test", "sub.bench.test"))
+
+
+@contextlib.contextmanager
+def no_network():
+    """Withdraw the private network access of the tenant for a moment."""
+    network(False)
+    try:
+        yield
+    finally:
+        network(True)
+
+
+def shop_token(pair=None):
+    """A token to call the shop directly, by default with administrator rights."""
+    return _token(pair or keys(), int(time.monotonic() / 15))
+
+
+@functools.lru_cache(maxsize=8)
+def _token(pair, _period):
+    # Asked again every 15 seconds: the shop may use a short lifetime.
+    key, secret = pair
+    form = {"grant_type": "client_credentials", "client_id": key, "client_secret": secret}
     with urllib.request.urlopen(SHOP + "/oauth/token", urllib.parse.urlencode(form).encode()) as reply:
         return json.load(reply)["access_token"]
 
@@ -346,12 +389,13 @@ def shop(method, path, body=None, access=None):
 
 
 def install(lookups=True, version=None):
-    """Pack plugin.wasm with the development manifest, and activate it.
+    """Pack plugin.wasm with the tested manifest, and activate it.
 
     Each build gets its own version, unless one is given.
     """
     server = os.environ.get("WORMATION_SERVER", HERE / "wormation-server")
-    text = (HERE.parent / "fixtures/manifest.toml").read_text()
+    folder = HERE.parent if RELEASE else HERE.parent / "fixtures"
+    text = (folder / "manifest.toml").read_text()
     code = (HERE.parent / "plugin.wasm").read_bytes()
     version = version or f"0.0.0-dev.{zlib.crc32(code + text.encode())}"
     plugins = [p for p in call("PluginService/ListPlugins").get("plugins", []) if p["package"] == "shopware"]
@@ -363,7 +407,7 @@ def install(lookups=True, version=None):
     if len(plugins) >= 16:
         sys.exit("Wormation keeps up to 16 versions. Run `bench.py down` and `bench.py up`.")
     text = re.sub(r'^version = ".*"', f'version = "{version}"', text, count=1, flags=re.M)
-    manifest = HERE.parent / "fixtures/.bench.toml"
+    manifest = folder / ".bench.toml"
     bundle = STATE / "dev.wormation-plugin"
     bundle.unlink(missing_ok=True)
     manifest.write_text(text)
@@ -404,11 +448,13 @@ def main():
     command = (sys.argv[1:] or ["help"])[0]
     if command == "up":
         up()
-    elif command == "down" and (STATE / "env").exists():
-        compose("down", "--volumes", "--remove-orphans")
+    elif command == "down":
+        # An interrupted start leaves folders, but no containers yet.
+        if (STATE / "env").exists():
+            compose("down", "--volumes", "--remove-orphans")
         for name in ("tls", "oidc"):
-            shutil.rmtree(STATE / name)
-        (STATE / "env").unlink()
+            shutil.rmtree(STATE / name, ignore_errors=True)
+        (STATE / "env").unlink(missing_ok=True)
     else:
         sys.exit(__doc__)
 

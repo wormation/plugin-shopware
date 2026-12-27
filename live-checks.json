@@ -1,6 +1,6 @@
 {
  "shopware": "6.7.17.1",
- "wormation": "v0.68.0",
+ "wormation": "local-456",
  "counts": {
   "refused by Shopware": 59,
   "passed": 1046

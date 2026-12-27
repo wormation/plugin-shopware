@@ -12,11 +12,11 @@ def run(live):
     check, first = live.action, live.samples.first
 
     def get(path):
-        status, answer = bench.shop("GET", path, access=live.access)
+        status, answer = bench.shop("GET", path)
         return answer if status == 200 else {}
 
     def post(path, body):
-        return bench.shop("POST", path, body, live.access)
+        return bench.shop("POST", path, body)
 
     def one(items):
         return len(items) == 1
@@ -204,13 +204,13 @@ def run(live):
 
 def guest(live, customer):
     """Turn a copy of a customer into a guest account."""
-    record = bench.shop("GET", "/customer/" + customer, access=live.access)[1]["data"]
+    record = bench.shop("GET", "/customer/" + customer)[1]["data"]
     payload, _ = live.samples.record("customer")
     address = uuid.uuid4().hex
     payload.update(id=uuid.uuid4().hex, guest=True, groupId=record["groupId"], languageId=record["languageId"], salesChannelId=record["salesChannelId"], defaultShippingAddressId=address,
         defaultBillingAddress={"id": address, "firstName": "A", "lastName": "B", "street": "Road 1", "city": "Berlin", "countryId": live.samples.first("country")})
     payload.pop("defaultBillingAddressId", None)
-    status, answer = bench.shop("POST", "/customer", payload, live.access)
+    status, answer = bench.shop("POST", "/customer", payload)
     if status != 204:
         raise RuntimeError(f"guest: {status} {answer}")
     return payload["id"]

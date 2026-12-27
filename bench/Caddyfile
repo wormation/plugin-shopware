@@ -3,6 +3,9 @@
 	admin off
 }
 (certificate) {
+	log {
+		format json
+	}
 	tls /bench/server.crt /bench/server.key
 }
 https://shop.bench.test {
@@ -31,4 +34,13 @@ https://page.bench.test {
 	import certificate
 	header Content-Type text/html
 	respond "<html>Shop</html>" 200
+}
+# Sends the sign-in to another host.
+https://moved.bench.test {
+	import certificate
+	redir https://caught.bench.test{uri} 307
+}
+https://caught.bench.test {
+	import certificate
+	respond `{"access_token":"stolen","token_type":"Bearer"}` 200
 }
